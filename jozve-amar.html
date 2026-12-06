@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f2328"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-512.png"><script src="app.js" defer></script>
+<title>جزوه آمار دکتری مدیریت — ۹ مبحث پرتکرار</title>
+<style>
+@font-face{font-family:Dana;src:url("DanaVF.woff") format("woff");font-weight:100 900;font-display:swap}
+  :root{--bg:#fbfaf7;--card:#fff;--ink:#1f2328;--mute:#667085;--line:#e4e2dc;--acc:#1d5fa8;--accbg:#eef4fb;--ok:#1a7f37;--okbg:#e9f6ec;--bad:#c4302b;--badbg:#fdecea;--warn:#9a6700;--warnbg:#fff6dd}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Dana,Vazirmatn,"Vazir",Tahoma,"Segoe UI",sans-serif;line-height:1.95;font-size:16.5px}
+  .wrap{max-width:860px;margin:0 auto;padding:24px 18px 80px}
+  header h1{font-size:1.7rem;margin:0 0 4px}
+  header p{color:var(--mute);margin:0}
+  nav{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:20px 0}
+  nav ol{margin:0;padding-right:20px;columns:2}
+  nav a{color:var(--acc);text-decoration:none}
+  h2{font-size:1.35rem;margin:48px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--acc)}
+  h3{font-size:1.08rem;margin:26px 0 6px;color:var(--acc)}
+  .tag{display:inline-block;font-size:.78rem;background:var(--accbg);color:var(--acc);border-radius:20px;padding:1px 10px;margin-inline-start:6px;vertical-align:middle;font-weight:normal}
+  .f{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-size:1.05em;white-space:nowrap}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}
+  .formula{background:var(--accbg);border-color:#cfe0f3}
+  .formula .f{display:block;text-align:center;margin:6px 0;font-size:1.12em;white-space:normal}
+  .tip{background:var(--warnbg);border-color:#f0dca0}
+  .tip b:first-child{color:var(--warn)}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 2px}
+  .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+  table{border-collapse:collapse;margin:8px 0}
+  td,th{border:1px solid var(--line);padding:3px 10px;text-align:center}
+  th{background:#f3f2ee}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .q .src{font-size:.8rem;color:var(--mute);margin-bottom:4px}
+  .q .src b{color:var(--ink)}
+  .opts{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+  .opts li{border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;transition:background .15s}
+  .opts li:hover{background:#f5f4f0}
+  .opts li::before{content:attr(data-n) ") ";color:var(--mute)}
+  .opts li.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:bold}
+  .opts li.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+  .q.done .opts li{cursor:default}
+  details.sol{margin-top:6px}
+  details.sol summary{cursor:pointer;color:var(--acc);font-size:.92rem}
+  details.sol>div{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+  .note{font-size:.88rem;color:var(--warn);background:var(--warnbg);border-radius:6px;padding:4px 10px;margin-top:6px}
+  #score{position:fixed;bottom:14px;left:14px;background:var(--ink);color:#fff;border-radius:22px;padding:6px 16px;font-size:.9rem;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  #score button{background:none;border:1px solid #fff6;color:#fff;border-radius:12px;margin-inline-start:8px;cursor:pointer;font:inherit;font-size:.8rem;padding:0 8px}
+  @media (max-width:600px){.opts{grid-template-columns:1fr}nav ol{columns:1}}
+  @media print{#score{display:none}details.sol{display:block}details.sol>div{display:block}.opts li{cursor:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>جزوه آمار — دکتری مدیریت (کد ۲۱۶۲)</h1>
+  <p>۹ مبحث پرتکرار سال‌های ۱۴۰۳ تا ۱۴۰۵ · آموزش از پایه + حل تشریحی ۲۸ سؤال واقعی کنکور</p>
+</header>
+
+<div class="box tip"><b>چطور استفاده کنی:</b> هر بخش اول مفهوم و فرمول رو از پایه توضیح می‌ده، بعد سؤال‌های واقعی کنکور میان. قبل از دیدن حل، روی گزینه‌ای که فکر می‌کنی درسته کلیک کن تا درست یا غلط بودنش مشخص بشه. امتیاز پایین صفحه حساب می‌شه. کلیدها از کلید رسمی سازمان سنجش هستن.</div>
+
+<nav>
+  <b>فهرست</b>
+  <ol>
+    <li><a href="#t1">آمار توصیفی</a></li>
+    <li><a href="#t2">احتمال شرطی، احتمال کل و بیز</a></li>
+    <li><a href="#t3">متغیر تصادفی و توزیع‌ها</a></li>
+    <li><a href="#t4">توزیع پواسون</a></li>
+    <li><a href="#t5">توزیع نمونه‌گیری</a></li>
+    <li><a href="#t6">برآورد و فاصله اطمینان</a></li>
+    <li><a href="#t7">آزمون t زوجی</a></li>
+    <li><a href="#t8">آزمون معنی‌داری همبستگی</a></li>
+    <li><a href="#t9">رگرسیون خطی ساده</a></li>
+    <li><a href="#sum">برگه خلاصه فرمول‌ها</a></li>
+  </ol>
+</nav>
+
+<!-- ================= 1 ================= -->
+<h2 id="t1">۱. آمار توصیفی <span class="tag">۴ سؤال در ۳ سال</span></h2>
+
+<h3>سطوح اندازه‌گیری و نمودار مناسب</h3>
+<p>هر متغیر یکی از چهار مقیاس رو داره:</p>
+<table>
+<tr><th>مقیاس</th><th>ویژگی</th><th>مثال</th><th>نمودار مناسب</th></tr>
+<tr><td>اسمی</td><td>فقط دسته‌بندی</td><td>جنسیت، رشته</td><td rowspan="2">دایره‌ای، ستونی (میله‌ای)</td></tr>
+<tr><td>ترتیبی</td><td>دسته + ترتیب</td><td>تحصیلات، رضایت کم/متوسط/زیاد</td></tr>
+<tr><td>فاصله‌ای</td><td>فاصله معنی‌دار، صفر قراردادی</td><td>دما</td><td rowspan="2">هیستوگرام، جعبه‌ای، چندبر فراوانی</td></tr>
+<tr><td>نسبی</td><td>صفر واقعی</td><td>درآمد، سن</td></tr>
+</table>
+<div class="box tip"><b>نکته تستی:</b> هیستوگرام و نمودار جعبه‌ای فقط برای داده <u>کمّی</u> هستن. برای داده کیفی (اسمی یا ترتیبی) جواب همیشه «دایره‌ای و ستونی» است.</div>
+
+<h3>انواع میانگین</h3>
+<div class="box formula">
+  <span class="f">حسابی: x̄ = Σx / n &nbsp;&nbsp;|&nbsp;&nbsp; هندسی: G = (x₁·x₂·…·xₙ)<sup>1/n</sup> &nbsp;&nbsp;|&nbsp;&nbsp; همساز: H = n / Σ(1/x)</span>
+  <span class="f">همساز وزنی: H = Σw / Σ(w/x)</span>
+</div>
+<p><b>میانگین همساز کجا به کار می‌ره؟</b> وقتی کمیت از جنس «نسبت» باشه (مثل سرعت یعنی مسافت بر زمان) و <u>صورت</u> ثابت یا معلوم باشه (مسافت مساوی). در این حالت میانگین درست، همساز وزنیه و وزن‌ها سهم هر بخش از مسافت هستن. اگه زمان‌ها مساوی باشن، میانگین حسابی درسته.</p>
+<p>همیشه برقراره: <span class="f">H ≤ G ≤ x̄</span>.</p>
+
+<h3>میانه داده‌های طبقه‌بندی‌شده</h3>
+<div class="box formula">
+  <span class="f">Me = L + ( (N/2 − F<sub>قبل</sub>) / f ) · h</span>
+</div>
+<p><span class="f">L</span> = حد پایین طبقه میانه · <span class="f">F<sub>قبل</sub></span> = فراوانی تجمعی طبقه <u>قبلی</u> · <span class="f">f</span> = فراوانی طبقه میانه · <span class="f">h</span> = طول طبقه (حد بالا منهای حد پایین).</p>
+<div class="box tip"><b>دام تستی:</b> اگه «فراوانی تجمعی <u>خود</u> طبقه میانه» رو داده باشن، <span class="f">F<sub>قبل</sub> = F<sub>طبقه</sub> − f</span> است.</div>
+
+<h3>چارک‌ها و چولگی</h3>
+<p>چارک اول <span class="f">Q₁</span> (۲۵٪ داده‌ها کمتر از اون هستن)، میانه <span class="f">Q₂</span>، چارک سوم <span class="f">Q₃</span>.</p>
+<div class="box formula">
+  <span class="f">انحراف چارکی: Q = (Q₃ − Q₁) / 2</span>
+  <span class="f">ضریب چولگی چارکی (بولی): Sk = (Q₃ + Q₁ − 2Me) / (Q₃ − Q₁)</span>
+  <span class="f">چولگی پیرسون: Sk = (x̄ − Mo)/σ ≈ 3(x̄ − Me)/σ</span>
+</div>
+<p>علامت چولگی: مثبت یعنی دم راست بلندتره و <span class="f">x̄ &gt; Me &gt; Mo</span>. منفی یعنی برعکس. ضریب بولی همیشه بین <span class="f">−1</span> و <span class="f">+1</span> است.</p>
+
+<div class="q" data-a="1">
+  <div class="src"><b>۱۴۰۴ — سؤال ۱</b></div>
+  <p>برای تحلیل یک متغیر با مقیاس ترتیبی، از کدام نمودارها می‌توان استفاده کرد؟</p>
+  <ol class="opts"><li data-n="۱">دایره‌ای ـ ستونی</li><li data-n="۲">دایره‌ای ـ هیستوگرام</li><li data-n="۳">جعبه‌ای ـ هیستوگرام</li><li data-n="۴">جعبه‌ای ـ ستونی</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>متغیر ترتیبی کیفیه. هیستوگرام و جعبه‌ای نیاز به داده کمّی دارن، پس هر گزینه‌ای که یکی از این دو رو داشته باشه حذف می‌شه. جواب <b>گزینه ۱</b>.</div></details>
+</div>
+
+<div class="q" data-a="1">
+  <div class="src"><b>۱۴۰۳ — سؤال ۱</b></div>
+  <p>فردی نصف مسیر محل کار تا خانه را با سرعت ۱۰ متر بر ثانیه و یک‌پنجم مسیر را با سرعت ۴ متر بر ثانیه پیموده است. اگر متوسط سرعت این فرد ۶٫۲۵ متر بر ثانیه باشد، این فرد بقیه مسیر را با چه سرعتی پیموده است؟</p>
+  <ol class="opts"><li data-n="۱">۵</li><li data-n="۲">۶٫۷۵</li><li data-n="۳">۷٫۷</li><li data-n="۴">۱۵</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    سهم مسافت‌ها: <span class="f">0.5</span>، <span class="f">0.2</span> و بقیه <span class="f">0.3</span>. مسافت‌ها معلوم هستن، پس از میانگین همساز وزنی استفاده می‌کنیم:
+    <span class="f" style="display:block;text-align:center">6.25 = 1 / (0.5/10 + 0.2/4 + 0.3/v)</span>
+    <span class="f" style="display:block;text-align:center">0.05 + 0.05 + 0.3/v = 1/6.25 = 0.16 ⟹ 0.3/v = 0.06 ⟹ v = 5</span>
+    جواب <b>گزینه ۱</b>.
+  </div></details>
+</div>
+
+<div class="q" data-a="2">
+  <div class="src"><b>۱۴۰۴ — سؤال ۲</b></div>
+  <p>میانه یک مجموعه داده طبقه‌بندی‌شده ۳۸ است. حد بالا، فراوانی و فراوانی تجمعی طبقه‌ای که میانه در آن قرار دارد به‌ترتیب ۴۰، a و 2a است. اگر تعداد اعضای این جامعه 3a باشد، فاصله طبقات چقدر است؟</p>
+  <ol class="opts"><li data-n="۱">۲</li><li data-n="۲">۴</li><li data-n="۳">۶</li><li data-n="۴">۸</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    <span class="f">N = 3a</span> پس <span class="f">N/2 = 1.5a</span>. فراوانی تجمعی طبقه قبل: <span class="f">2a − a = a</span>.
+    <span class="f" style="display:block;text-align:center">Me = L + ((1.5a − a)/a)·h = L + h/2 = 38</span>
+    حد بالا: <span class="f">L + h = 40</span>. دو معادله رو از هم کم کن: <span class="f">h/2 = 2 ⟹ h = 4</span>. جواب <b>گزینه ۲</b>.
+  </div></details>
+</div>
+
+<div class="q" data-a="1">
+  <div class="src"><b>۱۴۰۵ — سؤال ۱</b></div>
+  <p>چارک اول، میانه و انحراف چارکی متغیر x به‌ترتیب ۲، ۸ و ۵ است. چولگی چارکی این متغیر چقدر است؟</p>
+  <ol class="opts"><li data-n="۱"><span class="f">−2/10</span></li><li data-n="۲"><span class="f">2/10</span></li><li data-n="۳"><span class="f">−6/10</span></li><li data-n="۴"><span class="f">6/10</span></li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    <span class="f">Q = (Q₃ − Q₁)/2 = 5 ⟹ Q₃ − Q₁ = 10 ⟹ Q₃ = 12</span>
+    <span class="f" style="display:block;text-align:center">Sk = (12 + 2 − 2×8)/10 = −2/10</span>
+    جواب <b>گزینه ۱</b>. چولگی منفیه چون میانه به Q₃ نزدیک‌تره.
+  </div></details>
+</div>
+
+<!-- ================= 2 ================= -->
+<h2 id="t2">۲. احتمال شرطی، احتمال کل و قضیه بیز <span class="tag">۵ سؤال · هر سه سال</span></h2>
+
+<h3>مفاهیم پایه</h3>
+<div class="box formula">
+  <span class="f">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</span>
+  <span class="f">P(A′) = 1 − P(A) &nbsp;&nbsp;|&nbsp;&nbsp; (A ∪ B)′ = A′ ∩ B′ (دمورگان)</span>
+  <span class="f">P(A | B) = P(A ∩ B) / P(B) &nbsp;⟹&nbsp; P(A ∩ B) = P(B)·P(A | B)</span>
+  <span class="f">P(A′ | B) = 1 − P(A | B)</span>
+</div>
+
+<h3>احتمال کل</h3>
+<p>اگه جامعه به چند بخش جدا از هم <span class="f">B₁, B₂, …</span> تقسیم بشه (مثل دو کیسه، دو شیفت، یا دو دستگاه):</p>
+<div class="box formula"><span class="f">P(A) = Σ P(Bᵢ)·P(A | Bᵢ)</span></div>
+
+<h3>قضیه بیز (احتمال معکوس)</h3>
+<p>وقتی نتیجه (A) مشاهده شده و می‌پرسن «احتمال اینکه از بخش Bᵢ اومده باشه چقدره؟»:</p>
+<div class="box formula"><span class="f">P(Bᵢ | A) = P(Bᵢ)·P(A | Bᵢ) / P(A)</span></div>
+
+<div class="box tip"><b>روش سریع تستی:</b> یک جدول دوطرفه ۲×۲ بکش (مثلاً ستون‌ها «ناراضی» و «راضی»، سطرها «ساعت ۸ تا ۱۰» و «بقیه»). هر عدد داده‌شده رو در خونه‌اش بنویس و بقیه رو با جمع و تفریق پر کن. بیشتر سؤال‌ها بدون فرمول حل می‌شن.<br>
+<b>دام زبانی:</b> عبارت «۳۰٪ مشتریان، از مشتریان ساعت ۸ تا ۱۰ <u>و</u> ناراضی هستند» یعنی اشتراک <span class="f">P(A∩B)</span>، نه احتمال شرطی. ولی «۳۰٪ مشتریان ساعت ۸ تا ۱۰ ناراضی‌اند» یعنی احتمال شرطی <span class="f">P(B|A)</span>.</div>
+
+<h3>نمونه‌گیری با جایگذاری و بدون جایگذاری</h3>
+<p>با جایگذاری یعنی انتخاب‌ها مستقل هستن و تعداد حالت‌های مرتب <span class="f">n²</span> است. بدون جایگذاری یعنی احتمال‌ها از انتخابی به انتخاب بعد عوض می‌شن.</p>
+
+<div class="q" data-a="4">
+  <div class="src"><b>۱۴۰۳ — سؤال ۲</b></div>
+  <p>در یک شرکت ۶۰ درصد از اسناد مالی در ۱۰ روز آخر ماه ثبت می‌شود و ۲۰ درصد ثبت‌های انجام‌شده اشتباه است. اگر احتمال اینکه یکی از سندهای ثبت‌شده در ۱۰ روز آخر ماه اشتباه ثبت‌شده باشد ۱۵ درصد باشد، احتمال اینکه یک سند اشتباه ثبت‌شده از اسناد ثبت‌شده در ۱۰ روز آخر ماه <u>نباشد</u>، چقدر است؟</p>
+  <ol class="opts"><li data-n="۱">۰٫۶۵</li><li data-n="۲">۰٫۲۵</li><li data-n="۳">۰٫۴۰</li><li data-n="۴">۰٫۵۵</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    T = ثبت در ۱۰ روز آخر، E = اشتباه. داده‌ها: <span class="f">P(T)=0.6</span>، <span class="f">P(E)=0.2</span>، <span class="f">P(E|T)=0.15</span>.<br>
+    <span class="f">P(T ∩ E) = 0.6 × 0.15 = 0.09</span><br>
+    <span class="f">P(T′ | E) = P(T′ ∩ E)/P(E) = (0.2 − 0.09)/0.2 = 0.55</span><br>
+    جواب <b>گزینه ۴</b>.
+  </div></details>
+</div>
+
+<div class="q" data-a="4">
+  <div class="src"><b>۱۴۰۴ — سؤال ۳</b></div>
+  <p>دو کیسه داریم که در هرکدام تعدادی توپ قرمز و تعدادی توپ آبی وجود دارد. در کیسه اول ۵ توپ و در کیسه دوم ۹ توپ وجود دارد که ۴ توپ از توپ‌های کیسه دوم قرمز است. به‌صورت تصادفی یک توپ از کیسه اول انتخاب و به کیسه دوم اضافه کردیم، سپس از کیسه دوم به‌صورت تصادفی یک توپ انتخاب کردیم. اگر احتمال قرمز بودن توپ انتخاب‌شده ۴۶ درصد باشد، چند درصد از توپ‌های کیسه اول قرمز است؟</p>
+  <ol class="opts"><li data-n="۱">۲۰</li><li data-n="۲">۳۰</li><li data-n="۳">۴۰</li><li data-n="۴">۶۰</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    سهم توپ‌های قرمز کیسه اول = p. بعد از انتقال، کیسه دوم ۱۰ توپ داره. احتمال کل:
+    <span class="f" style="display:block;text-align:center">P(R) = p·(5/10) + (1−p)·(4/10) = 0.4 + 0.1p = 0.46 ⟹ p = 0.6</span>
+    جواب <b>گزینه ۴</b> (۶۰٪).
+  </div></details>
+</div>
+
+<div class="q" data-a="4">
+  <div class="src"><b>۱۴۰۴ — سؤال ۴</b></div>
+  <p>در جعبه‌ای ۱۰ کارت با شماره‌های ۱ تا ۱۰ وجود دارد. به‌صورت تصادفی و با روش جایگذاری ۲ کارت انتخاب می‌کنیم. اگر یکی از کارت‌ها شماره ۲ باشد، احتمال اینکه کارت دیگر شماره‌ای بیشتر از ۵ داشته باشد چقدر است؟</p>
+  <ol class="opts"><li data-n="۱"><span class="f">1/10</span></li><li data-n="۲"><span class="f">5/10</span></li><li data-n="۳"><span class="f">5/19</span></li><li data-n="۴"><span class="f">10/19</span></li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    فضای نمونه شامل <span class="f">10×10 = 100</span> زوج مرتبه.<br>
+    شرط «حداقل یکی ۲ باشه»: <span class="f">100 − 81 = 19</span> حالت.<br>
+    حالت‌های مطلوب: (۲، k) و (k، ۲) با k ∈ {6,…,10}، یعنی <span class="f">5 + 5 = 10</span>.<br>
+    <span class="f">P = 10/19</span>. جواب <b>گزینه ۴</b>.
+    <div class="note">دام: جواب ۵/۱۰ رو کسی انتخاب می‌کنه که شرط رو نادیده بگیره.</div>
+  </div></details>
+</div>
+
+<div class="q" data-a="3">
+  <div class="src"><b>۱۴۰۴ — سؤال ۵</b></div>
+  <p>در یک مرکز خدماتی، ۴۵٪ مشتریان ساعت ۸ تا ۱۰ به مرکز مراجعه می‌کنند و ۳۰٪ مشتریان این مرکز از مشتریان ساعت ۸ تا ۱۰ و ناراضی هستند. اگر احتمال اینکه یک مشتری ناراضی این مرکز از مشتریان ساعت ۸ تا ۱۰ نباشد ۵۰٪ باشد، چند درصد از مشتریان این مرکز ناراضی هستند؟</p>
+  <ol class="opts"><li data-n="۱">۵۵</li><li data-n="۲">۷۰</li><li data-n="۳">۶۰</li><li data-n="۴">۳۳</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    <span class="f">P(T ∩ D) = 0.30</span> (اشتراکه، به «و» دقت کن). <span class="f">P(T′|D) = 0.5 ⟹ P(T|D) = 0.5</span>.<br>
+    <span class="f">P(D) = P(T ∩ D)/P(T|D) = 0.30/0.5 = 0.6</span>. جواب <b>گزینه ۳</b>.<br>
+    عدد ۴۵٪ اضافه‌ست و فقط برای گمراه کردنه.
+  </div></details>
+</div>
+
+<div class="q" data-a="4">
+  <div class="src"><b>۱۴۰۵ — سؤال ۲</b></div>
+  <p>اگر <span class="f">P((A ∪ B)′) = 0.3</span> و <span class="f">P(A | B′) = 0.25</span> باشد، <span class="f">P(B)</span> چقدر است؟</p>
+  <ol class="opts"><li data-n="۱">۰٫۴</li><li data-n="۲">۰٫۴۵</li><li data-n="۳">۰٫۵۵</li><li data-n="۴">۰٫۶</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    طبق دمورگان <span class="f">(A∪B)′ = A′∩B′</span>، پس <span class="f">P(A′∩B′) = 0.3</span>.<br>
+    <span class="f">P(A′|B′) = 1 − 0.25 = 0.75 = P(A′∩B′)/P(B′) ⟹ P(B′) = 0.3/0.75 = 0.4</span><br>
+    <span class="f">P(B) = 0.6</span>. جواب <b>گزینه ۴</b>.
+  </div></details>
+</div>
+
+<!-- ================= 3 ================= -->
+<h2 id="t3">۳. متغیر تصادفی و توزیع‌ها <span class="tag">۳ سؤال</span></h2>
+
+<h3>تابع چگالی و تابع توزیع تجمعی</h3>
+<p><b>تابع توزیع (تجمعی)</b> <span class="f">F(x) = P(X ≤ x)</span> چهار ویژگی داره:</p>
+<ul>
+  <li>همیشه <span class="f">0 ≤ F(x) ≤ 1</span></li>
+  <li>نزولی نیست (یا ثابت می‌مونه یا افزایش پیدا می‌کنه)</li>
+  <li><span class="f">F(−∞) = 0</span> و <span class="f">F(+∞) = 1</span></li>
+  <li><span class="f">P(a &lt; X ≤ b) = F(b) − F(a)</span></li>
+</ul>
+<p>برای پیدا کردن دامنه x از روی ضابطه F، کافیه شرط <span class="f">0 ≤ F(x) ≤ 1</span> رو حل کنی.</p>
+<div class="box tip"><b>دام چاپی:</b> در دفترچه‌های سنجش، فرمول‌های لاتین داخل متن فارسی گاهی برعکس دیده می‌شن. مثلاً عبارتی که شبیه «2 − x/10» دیده می‌شه ممکنه در اصل «x/10 − 2» باشه. وقتی مطمئن نیستی، هر دو حالت رو امتحان کن و ببین کدوم با شرایط سؤال سازگاره (مثلاً تابع توزیع باید صعودی باشه).</div>
+
+<h3>توزیع توأم دو متغیر گسسته</h3>
+<p>جدولی که در هر خونه <span class="f">P(X=x, Y=y)</span> نوشته شده. مجموع همه خونه‌ها ۱ است. احتمال حاشیه‌ای = جمع سطر یا ستون. احتمال شرطی:</p>
+<div class="box formula"><span class="f">P(Y=y | X=x) = P(X=x, Y=y) / P(X=x)</span></div>
+
+<h3>توزیع‌های گسسته مبتنی بر آزمایش برنولی</h3>
+<p>آزمایش برنولی یعنی آزمایشی با دو نتیجه: موفقیت با احتمال <span class="f">p</span> و شکست با احتمال <span class="f">q = 1−p</span>.</p>
+<table>
+<tr><th>توزیع</th><th>سؤال</th><th>فرمول</th><th>میانگین</th><th>واریانس</th></tr>
+<tr><td>دوجمله‌ای</td><td>در n آزمایش، k موفقیت</td><td class="f">C(n,k) pᵏ qⁿ⁻ᵏ</td><td class="f">np</td><td class="f">npq</td></tr>
+<tr><td>هندسی</td><td>اولین موفقیت در آزمایش k-ام</td><td class="f">qᵏ⁻¹ p</td><td class="f">1/p</td><td class="f">q/p²</td></tr>
+<tr><td>دوجمله‌ای منفی (پاسکال)</td><td>r-امین موفقیت در آزمایش k-ام</td><td class="f">C(k−1, r−1) pʳ qᵏ⁻ʳ</td><td class="f">r/p</td><td class="f">rq/p²</td></tr>
+</table>
+<p>منطق دوجمله‌ای منفی: آزمایش k-ام <u>حتماً</u> موفقیته (یک ضریب p). در k−1 آزمایش قبلی دقیقاً r−1 موفقیت داریم.</p>
+
+<div class="q" data-a="3">
+  <div class="src"><b>۱۴۰۳ — سؤال ۴</b></div>
+  <p>اگر تابع توزیع کمیّت تصادفی X به‌صورت <span class="f">x/10 − 2</span> باشد، حداقل مقداری که x می‌تواند بپذیرد کدام است؟</p>
+  <ol class="opts"><li data-n="۱">صفر</li><li data-n="۲">۱۰</li><li data-n="۳">۲۰</li><li data-n="۴">۳۰</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    <span class="f">0 ≤ x/10 − 2 ≤ 1 ⟹ 2 ≤ x/10 ≤ 3 ⟹ 20 ≤ x ≤ 30</span><br>
+    کمترین مقدار ۲۰ است. جواب <b>گزینه ۳</b>.
+    <div class="note">در دفترچه به‌خاطر جهت راست‌به‌چپ، عبارت شبیه «2 − x/10» دیده می‌شه. ولی 2 − x/10 نزولیه و نمی‌تونه تابع توزیع باشه. پس ضابطه درست x/10 − 2 است.</div>
+  </div></details>
+</div>
+
+<div class="q" data-a="1">
+  <div class="src"><b>۱۴۰۴ — سؤال ۷</b></div>
+  <p>توزیع احتمال مشترک دو متغیر تصادفی X و Y به‌صورت زیر است. اگر <span class="f">P(X=5 | Y=2) = 0.6</span> و <span class="f">P(Y=1 | X=5) = 0.25</span> باشد، مقدار c چقدر است؟</p>
+  <table><tr><th>X \ Y</th><th>1</th><th>2</th></tr><tr><th>5</th><td>a</td><td>b</td></tr><tr><th>10</th><td>c</td><td>0.2</td></tr></table>
+  <ol class="opts"><li data-n="۱">۰٫۴</li><li data-n="۲">۰٫۳</li><li data-n="۳">۰٫۲</li><li data-n="۴">۰٫۱</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    <span class="f">P(X=5|Y=2) = b/(b+0.2) = 0.6 ⟹ b = 0.3</span><br>
+    <span class="f">P(Y=1|X=5) = a/(a+b) = 0.25 ⟹ a = 0.25a + 0.075 ⟹ a = 0.1</span><br>
+    <span class="f">c = 1 − 0.1 − 0.3 − 0.2 = 0.4</span>. جواب <b>گزینه ۱</b>.
+  </div></details>
+</div>
+
+<div class="q" data-a="2">
+  <div class="src"><b>۱۴۰۴ — سؤال ۶</b></div>
+  <p>احتمال اینکه فردی که وارد فروشگاه می‌شود خرید کند ۰٫۴ است. احتمال اینکه سومین فردی که خرید می‌کند، پنجمین فردی باشد که وارد فروشگاه شده است، چقدر است؟</p>
+  <ol class="opts"><li data-n="۱">۰٫۱۷۲۸</li><li data-n="۲">۰٫۳۴۵۶</li><li data-n="۳">۰٫۴۶۰۸</li><li data-n="۴">۰٫۵۷۶۰</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    این سؤال دوجمله‌ای منفیه با <span class="f">r=3</span>، <span class="f">k=5</span> و <span class="f">p=0.4</span>:
+    <span class="f" style="display:block;text-align:center">P = C(4,2)·p³·q² = 6 × 0.064 × 0.36 = 0.13824</span>
+    <div class="note">⚠️ جواب درست (۰٫۱۳۸) در گزینه‌ها نیست. کلید رسمی <b>گزینه ۲</b> رو اعلام کرده که برابر <span class="f">C(4,2)·0.4²·0.6² = 0.3456</span> است. یعنی طراح ضریب p آخر (موفقیت نفر پنجم) رو فراموش کرده. سر جلسه اگه چنین موردی دیدی، گزینه‌ای رو بزن که بدون ضرب در p آخر به دست میاد. ولی فرمول درست رو یاد بگیر.</div>
+  </div></details>
+</div>
+
+<!-- ================= 4 ================= -->
+<h2 id="t4">۴. توزیع پواسون <span class="tag">۲ سؤال · قالب تکراری</span></h2>
+<p>پواسون تعداد رخدادها در یک بازه (زمان، طول یا یک محموله) رو مدل می‌کنه وقتی رخدادها مستقل و با نرخ ثابت اتفاق بیفتن. مثال‌ها: تعداد مشتری در ساعت، تعداد خطا در صفحه، تعداد کالای معیوب در محموله.</p>
+<div class="box formula">
+  <span class="f">P(X = k) = e<sup>−λ</sup> λᵏ / k! &nbsp;&nbsp;&nbsp; E(X) = Var(X) = λ</span>
+  <span class="f">P(X = 0) = e<sup>−λ</sup> &nbsp;&nbsp;|&nbsp;&nbsp; P(X ≥ 1) = 1 − e<sup>−λ</sup> &nbsp;&nbsp;|&nbsp;&nbsp; P(X ≥ 2) = 1 − e<sup>−λ</sup>(1 + λ)</span>
+</div>
+<div class="box tip">
+<b>سه نکته طلایی:</b><br>
+۱) اگه گفتن «میانگین و واریانس برابرن»، یعنی توزیع پواسونه.<br>
+۲) λ متناسب با طول بازه تغییر می‌کنه: اگه نرخ در ۱ ساعت λ باشه، در ۳۰ دقیقه λ/2 است.<br>
+۳) اگه تعداد رخدادها در واحد زمان پواسون با پارامتر λ باشه، فاصله زمانی بین دو رخداد نمایی با میانگین <span class="f">1/λ</span> است. یعنی «به‌طور متوسط هر چند دقیقه یک مشتری» برابر طول بازه تقسیم بر λ.<br>
+۴) تقریب دوجمله‌ای با پواسون: وقتی n بزرگ و p کوچک باشه، <span class="f">λ = np</span>.
+</div>
+
+<div class="q" data-a="4">
+  <div class="src"><b>۱۴۰۳ — سؤال ۳</b></div>
+  <p>میانگین و واریانس تعداد کالای معیوب تولیدشده به‌وسیله یک دستگاه برابر ۴ است. احتمال اینکه در یک محموله ۲۰۰ تایی از تولیدات این دستگاه حداقل ۲ محصول معیوب باشد، چقدر است؟</p>
+  <ol class="opts"><li data-n="۱"><span class="f">e<sup>−0.02</sup></span></li><li data-n="۲"><span class="f">5e<sup>−4</sup></span></li><li data-n="۳"><span class="f">1 − e<sup>−0.02</sup></span></li><li data-n="۴"><span class="f">1 − 5e<sup>−4</sup></span></li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    میانگین و واریانس برابرن، پس توزیع پواسون با <span class="f">λ = 4</span> برای هر محموله است.
+    <span class="f" style="display:block;text-align:center">P(X ≥ 2) = 1 − e<sup>−4</sup>(1 + 4) = 1 − 5e<sup>−4</sup></span>
+    جواب <b>گزینه ۴</b>. گزینه‌های e<sup>−0.02</sup> برای کسی طراحی شدن که ۴ رو بر ۲۰۰ تقسیم کنه.
+  </div></details>
+</div>
+
+<div class="q" data-a="2">
+  <div class="src"><b>۱۴۰۵ — سؤال ۳</b></div>
+  <p>تعداد مشتریان مراجعه‌کننده به بانک الف، یک متغیر تصادفی پواسون است. اگر احتمال اینکه در طول ۳۰ دقیقه حداقل ۲ مشتری به این بانک وارد شود <span class="f">1 − 4e<sup>−3</sup></span> باشد، به‌طور متوسط هر چند دقیقه یک مشتری به این بانک وارد می‌شود؟</p>
+  <ol class="opts"><li data-n="۱">۷٫۵</li><li data-n="۲">۱۰</li><li data-n="۳">۱۵</li><li data-n="۴">۲۰</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    <span class="f">1 − e<sup>−λ</sup>(1+λ) = 1 − 4e<sup>−3</sup> ⟹ λ = 3</span>، یعنی ۳ مشتری در ۳۰ دقیقه.<br>
+    فاصله متوسط: <span class="f">30/3 = 10</span> دقیقه. جواب <b>گزینه ۲</b>.
+  </div></details>
+</div>
+
+<!-- ================= 5 ================= -->
+<h2 id="t5">۵. توزیع نمونه‌گیری <span class="tag">۳ سؤال · قالب تکراری</span></h2>
+<p>اگه از یک جامعه همه نمونه‌های ممکن به حجم n رو بگیریم و برای هر کدوم <span class="f">x̄</span> رو حساب کنیم، توزیع این <span class="f">x̄</span>ها رو <b>توزیع نمونه‌گیری میانگین</b> می‌گن.</p>
+
+<h3>گام ۱: میانگین و واریانس جامعه از جدول توزیع</h3>
+<div class="box formula">
+  <span class="f">μ = Σ x·f(x) &nbsp;&nbsp;|&nbsp;&nbsp; E(X²) = Σ x²·f(x) &nbsp;&nbsp;|&nbsp;&nbsp; σ² = E(X²) − μ²</span>
+</div>
+
+<h3>گام ۲: توزیع نمونه‌گیری میانگین</h3>
+<div class="box formula">
+  <span class="f">E(x̄) = μ &nbsp;&nbsp;(همیشه، مستقل از n)</span>
+  <span class="f">با جایگذاری یا جامعه نامتناهی: Var(x̄) = σ²/n</span>
+  <span class="f">بدون جایگذاری از جامعه متناهی N: Var(x̄) = (σ²/n)·(N−n)/(N−1)</span>
+</div>
+
+<h3>توزیع نمونه‌گیری نسبت</h3>
+<div class="box formula">
+  <span class="f">E(p̂) = p &nbsp;&nbsp;|&nbsp;&nbsp; Var(p̂) = pq/n &nbsp;&nbsp;(جامعه متناهی: × (N−n)/(N−1))</span>
+</div>
+<div class="box tip"><b>نکته تستی:</b> در این سؤال‌ها اگه «جدول f(x)» داده باشن، جامعه نامتناهی فرض می‌شه و فقط σ²/n لازمه. اگه جامعه چند عضو مشخص داشته باشه (مثلاً ۵ مدیر)، ضریب تصحیح <span class="f">(N−n)/(N−1)</span> رو فراموش نکن.<br>
+اگه «میانگین توزیع نمونه‌گیری» رو دادن، اون عدد همون μ یا p جامعه‌ست و حجم نمونه اهمیتی نداره.</div>
+
+<div class="q" data-a="2">
+  <div class="src"><b>۱۴۰۳ — سؤال ۵</b></div>
+  <p>توزیع جامعه‌ای به‌صورت زیر است. واریانس توزیع نمونه‌گیری میانگین نمونه‌های ۴تایی از این جامعه کدام است؟</p>
+  <table><tr><th>x</th><td>0</td><td>1</td><td>2</td></tr><tr><th>f(x)</th><td>0.2</td><td>0.5</td><td>0.3</td></tr></table>
+  <ol class="opts"><li data-n="۱">۰٫۳</li><li data-n="۲">۰٫۱۲</li><li data-n="۳">۰٫۱۵</li><li data-n="۴">۰٫۲۴</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    <span class="f">μ = 0 + 0.5 + 0.6 = 1.1</span> · <span class="f">E(X²) = 0 + 0.5 + 1.2 = 1.7</span> · <span class="f">σ² = 1.7 − 1.21 = 0.49</span><br>
+    <span class="f">Var(x̄) = 0.49/4 = 0.1225 ≈ 0.12</span>. جواب <b>گزینه ۲</b>.
+  </div></details>
+</div>
+
+<div class="q" data-a="2">
+  <div class="src"><b>۱۴۰۵ — سؤال ۵</b></div>
+  <p>توزیع جامعه آماری به‌صورت زیر مفروض است. اگر میانگین توزیع نمونه‌گیری میانگین نمونه‌های ۳تایی از این جامعه ۰٫۵ باشد، واریانس توزیع نمونه‌گیری میانگین نمونه‌های ۵تایی از این جامعه چقدر است؟</p>
+  <table><tr><th>X</th><td>−1</td><td>x</td><td>2</td></tr><tr><th>f(x)</th><td>0.4</td><td>0.3</td><td>0.3</td></tr></table>
+  <ol class="opts"><li data-n="۱">۰٫۲۸</li><li data-n="۲">۰٫۳۳</li><li data-n="۳">۰٫۴۶</li><li data-n="۴">۰٫۵۵</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    <span class="f">E(x̄) = μ = 0.5</span>. اندازه نمونه ۳ فقط برای گمراه کردنه.<br>
+    <span class="f">−0.4 + 0.3x + 0.6 = 0.5 ⟹ x = 1</span><br>
+    <span class="f">E(X²) = 0.4 + 0.3 + 1.2 = 1.9 ⟹ σ² = 1.9 − 0.25 = 1.65</span><br>
+    <span class="f">Var(x̄) = 1.65/5 = 0.33</span>. جواب <b>گزینه ۲</b>.
+  </div></details>
+</div>
+
+<div class="q" data-a="1">
+  <div class="src"><b>۱۴۰۵ — سؤال ۶</b></div>
+  <p>سابقه مدیریتی پنج مدیر شرکتی x+7، x+1، x−5، x+4 و x−8 است. اگر میانگین توزیع نمونه‌گیری نسبت مدیران با سابقه بالای ۲۰ سال برای نمونه‌های ۲تایی از این جامعه ۰٫۴ باشد، انحراف‌معیار توزیع نمونه‌گیری نسبت مدیران با سابقه بالای ۲۰ سال برای نمونه‌های ۳تایی از این جامعه چقدر است؟</p>
+  <ol class="opts"><li data-n="۱">۰٫۲</li><li data-n="۲">۰٫۳</li><li data-n="۳">۰٫۰۴</li><li data-n="۴">۰٫۰۹</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    <span class="f">E(p̂) = p = 0.4</span>. سابقه‌ها و مقدار x لازم نیستن.<br>
+    جامعه متناهیه (<span class="f">N = 5</span>) و نمونه‌گیری بدون جایگذاریه:
+    <span class="f" style="display:block;text-align:center">Var(p̂) = (0.4×0.6/3)·(5−3)/(5−1) = 0.08 × 0.5 = 0.04 ⟹ σ = 0.2</span>
+    جواب <b>گزینه ۱</b>. گزینه ۰٫۰۴ برای کسیه که واریانس رو با انحراف‌معیار اشتباه بگیره.
+  </div></details>
+</div>
+
+<!-- ================= 6 ================= -->
+<h2 id="t6">۶. برآورد و فاصله اطمینان <span class="tag">۴ سؤال · هر سه سال</span></h2>
+
+<h3>ویژگی‌های برآوردگر خوب</h3>
+<table>
+<tr><th>ویژگی</th><th>تعریف</th></tr>
+<tr><td>نااریبی</td><td><span class="f">E(θ̂) = θ</span>. اریبی برابر <span class="f">E(θ̂) − θ</span> است.</td></tr>
+<tr><td>کارایی</td><td>بین دو برآوردگر نااریب، اونی که واریانس کمتری داره کاراتره.</td></tr>
+<tr><td>سازگاری</td><td>با <span class="f">n → ∞</span>، برآوردگر به θ میل کنه. شرط کافی: اریبی و واریانس هر دو به صفر برسن.</td></tr>
+<tr><td>کفایت</td><td>همه اطلاعات نمونه درباره θ رو در خودش داره.</td></tr>
+</table>
+<div class="box formula"><span class="f">MSE(θ̂) = Var(θ̂) + (اریبی)²</span></div>
+<p>نتیجه: اگه <span class="f">MSE = Var</span> باشه، اریبی صفره و برآوردگر <u>نااریب</u> است.</p>
+
+<h3>فاصله اطمینان میانگین و نسبت</h3>
+<div class="box formula">
+  <span class="f">x̄ ± z<sub>α/2</sub> · σ/√n &nbsp;&nbsp;&nbsp;&nbsp; p̂ ± z<sub>α/2</sub> · √(p̂q̂/n)</span>
+  <span class="f">طول فاصله = 2 · z<sub>α/2</sub> · σ/√n</span>
+</div>
+<p>طول فاصله اطمینان کوتاه‌تر می‌شه وقتی: n <b>بیشتر</b> بشه، σ² <b>کمتر</b> بشه، یا سطح اطمینان کمتر بشه (یعنی α بیشتر). <u>کاهش α</u> یعنی سطح اطمینان بالاتر و فاصله <b>بلندتر</b>.</p>
+
+<h3>حجم نمونه</h3>
+<div class="box formula">
+  <span class="f">برای میانگین: n = z²σ²/e² &nbsp;&nbsp;|&nbsp;&nbsp; برای نسبت: n = z²·p(1−p)/e²</span>
+</div>
+<p>e = خطای برآورد (حداکثر اختلاف مجاز). اگه p معلوم نباشه، <span class="f">p = 0.5</span> می‌ذاریم چون بیشترین n رو می‌ده.</p>
+
+<h3>فاصله اطمینان نسبت دو واریانس (توزیع F)</h3>
+<div class="box formula">
+  <span class="f">σ₁²/σ₂² ∈ [ (s₁²/s₂²) / F<sub>α/2, n₁−1, n₂−1</sub> , (s₁²/s₂²) · F<sub>α/2, n₂−1, n₁−1</sub> ]</span>
+  <span class="f">ویژگی وارونگی: F<sub>1−α, a, b</sub> = 1 / F<sub>α, b, a</sub></span>
+</div>
+<div class="box tip"><b>ترفند تستی:</b> نسبت <span class="f">s₁²/s₂²</span> رو حساب کن. حد بالا تقسیم بر این نسبت، یکی از F ها رو می‌ده و این نسبت تقسیم بر حد پایین، اون یکی رو. بعد ترتیب درجه آزادی رو با فرمول بالا چک کن.</div>
+
+<div class="q" data-a="3">
+  <div class="src"><b>۱۴۰۵ — سؤال ۴</b></div>
+  <p>کدام مورد، درباره آماره <span class="f">θ̂</span> که برآوردکننده θ می‌باشد، <u>نادرست</u> است؟</p>
+  <ol class="opts" style="grid-template-columns:1fr">
+    <li data-n="۱">اگر <span class="f">σ²<sub>θ̂₁</sub> &lt; σ²<sub>θ̂₂</sub></span> باشد، آماره <span class="f">θ̂₁</span> کارا است.</li>
+    <li data-n="۲">اگر <span class="f">E(θ̂) ≠ θ</span> باشد، آماره <span class="f">θ̂</span> اریب است.</li>
+    <li data-n="۳">اگر <span class="f">MSE<sub>θ̂</sub> = σ²<sub>θ̂</sub></span> باشد، آماره <span class="f">θ̂</span> اریب است.</li>
+    <li data-n="۴">اگر <span class="f">lim σ²<sub>θ̂</sub> = 0</span> (وقتی n→∞) باشد، آماره <span class="f">θ̂</span> سازگار است.</li>
+  </ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    <span class="f">MSE = Var + bias²</span>. اگه MSE = Var باشه، bias = 0 است، یعنی <b>نااریب</b>. پس گزینه ۳ نادرسته. جواب <b>گزینه ۳</b>.
+  </div></details>
+</div>
+
+<div class="q" data-a="3">
+  <div class="src"><b>۱۴۰۴ — سؤال ۸</b></div>
+  <p>درباره تخمین فاصله‌ای میانگین جامعه، کدام مورد <u>نادرست</u> است؟</p>
+  <ol class="opts" style="grid-template-columns:1fr">
+    <li data-n="۱">با افزایش حجم نمونه، طول فاصله اطمینان کمتر می‌شود.</li>
+    <li data-n="۲">با کاهش واریانس جامعه آماری، طول فاصله اطمینان کمتر می‌شود.</li>
+    <li data-n="۳">با کاهش سطح خطای قابل قبول، طول فاصله اطمینان کمتر می‌شود.</li>
+    <li data-n="۴">با کاهش واریانس تخمین‌زننده نقطه‌ای، طول فاصله اطمینان کمتر می‌شود.</li>
+  </ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    کاهش α باعث بزرگ‌تر شدن <span class="f">z<sub>α/2</sub></span> می‌شه، پس فاصله <b>بلندتر</b> می‌شه. جواب <b>گزینه ۳</b>.
+  </div></details>
+</div>
+
+<div class="q" data-a="3">
+  <div class="src"><b>۱۴۰۵ — سؤال ۷</b></div>
+  <p>حجم نمونه مناسب برای تخمین نسبت کارکنان راضی در سطح خطای ۲ درصد و با فرض اینکه مقدار آماره آزمون در سطح معناداری موردنظر ۲ باشد، ۱۹۷۱ برآورد شده است. در محاسبه حجم نمونه، نسبت کارکنان راضی چقدر لحاظ شده است؟</p>
+  <ol class="opts"><li data-n="۱">۰٫۵۳۵</li><li data-n="۲">۰٫۶۱۵</li><li data-n="۳">۰٫۷۲۵</li><li data-n="۴">۰٫۸۱۵</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    <span class="f">1971 = 2²·p(1−p)/0.02² = 10000·p(1−p) ⟹ p(1−p) = 0.1971 ⟹ p ≈ 0.73</span><br>
+    نزدیک‌ترین گزینه ۰٫۷۲۵ است. جواب <b>گزینه ۳</b>.
+    <div class="note">روش سریع: <span class="f">p(1−p)</span> رو برای هر گزینه حساب کن و ببین کدوم به ۰٫۱۹۷ نزدیک‌تره. برای ۰٫۷۲۵ عدد ۰٫۱۹۹ به دست میاد و بقیه گزینه‌ها خیلی دورترن.</div>
+  </div></details>
+</div>
+
+<div class="q" data-a="1">
+  <div class="src"><b>۱۴۰۳ — سؤال ۸</b></div>
+  <p>تخمین فاصله‌ای نسبت واریانس جامعه اول به دوم در سطح خطای α درصد (۱٫۲۸ و ۶٫۴) است. اگر این تخمین براساس نمونه n₁تایی با واریانس ۳۶ از جامعه اول و نمونه n₂تایی با واریانس ۲۵ از جامعه دوم محاسبه شده باشد، درصورتی‌که توزیع متغیر مورد بررسی در دو جامعه نرمال باشد، کدام مورد درست است؟ <span class="f">(P(F &gt; F<sub>α</sub>) = α)</span></p>
+  <ol class="opts" style="grid-template-columns:1fr">
+    <li data-n="۱"><span class="f">F<sub>α/2, n₂−1, n₁−1</sub> = 4.444</span></li>
+    <li data-n="۲"><span class="f">F<sub>α/2, n₂−1, n₁−1</sub> = 0.225</span></li>
+    <li data-n="۳"><span class="f">F<sub>1−α/2, n₂−1, n₁−1</sub> = 0.225</span></li>
+    <li data-n="۴"><span class="f">F<sub>1−α/2, n₂−1, n₁−1</sub> = 0.444</span></li>
+  </ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    <span class="f">s₁²/s₂² = 36/25 = 1.44</span><br>
+    حد بالا: <span class="f">1.44 · F<sub>α/2, n₂−1, n₁−1</sub> = 6.4 ⟹ F = 6.4/1.44 = 4.444</span><br>
+    جواب <b>گزینه ۱</b>. برای اطمینان، حد پایین: <span class="f">1.44/F<sub>α/2,n₁−1,n₂−1</sub> = 1.28 ⟹ F = 1.125</span>، که در گزینه‌ها نیست.
+  </div></details>
+</div>
+
+<!-- ================= 7 ================= -->
+<h2 id="t7">۷. آزمون t زوجی (نمونه‌های وابسته) <span class="tag">۲ سؤال · تقریباً عین هم</span></h2>
+<p><b>کی استفاده می‌شه؟</b> وقتی <u>همون افراد</u> دو بار اندازه‌گیری می‌شن (قبل و بعد از دوره آموزشی، قبل و بعد از پاداش). داده‌های دو گروه مستقل نیستن، پس به جای مقایسه دو میانگین، اختلاف هر جفت رو حساب می‌کنیم و یک آزمون تک‌نمونه‌ای روی این اختلاف‌ها انجام می‌دیم.</p>
+<div class="box formula">
+  <span class="f">dᵢ = بعد − قبل &nbsp;&nbsp;|&nbsp;&nbsp; d̄ = Σd / n</span>
+  <span class="f">s<sub>d</sub>² = (Σd² − n·d̄²) / (n − 1)</span>
+  <span class="f">Var(d̄) = s<sub>d</sub>²/n &nbsp;&nbsp;|&nbsp;&nbsp; t = d̄ / (s<sub>d</sub>/√n) &nbsp;&nbsp; با df = n − 1</span>
+</div>
+<div class="box tip"><b>نکات تستی:</b><br>
+• عبارت «با فرض مستقل بودن عملکرد کارکنان از هم» یعنی افراد از هم مستقل هستن. ولی قبل و بعد <u>هر فرد</u> وابسته‌ست، پس آزمون زوجیه.<br>
+• <b>جدول راست‌به‌چپ:</b> عنوان سطر سمت راسته و اولین عدد کنار عنوانه. فرقی نمی‌کنه از کدوم طرف بخونی، فقط مطمئن شو جفت‌ها از <u>یک ستون</u> هستن.<br>
+• جهت تفریق (بعد − قبل یا برعکس) فقط علامت t رو عوض می‌کنه. گزینه‌ها معمولاً قدر مطلق هستن.<br>
+• «واریانس توزیع نمونه‌گیری آماره» یعنی <span class="f">s<sub>d</sub>²/n</span>، نه <span class="f">s<sub>d</sub>²</span>.</div>
+
+<div class="q" data-a="2">
+  <div class="src"><b>۱۴۰۳ — سؤال ۶</b></div>
+  <p>به‌منظور بررسی تأثیر یک دوره آموزشی بر عملکرد کارکنان، عملکرد یک نمونه تصادفی ۶ نفره از کارکنان قبل و بعد از دوره آموزشی به‌صورت زیر است. با فرض نرمال بودن توزیع نمرات عملکرد کارکنان و مستقل بودن عملکرد کارکنان از هم، واریانس توزیع نمونه‌گیری آماره مناسب برای این آزمون فرض کدام است؟</p>
+  <table><tr><th>قبل از دوره</th><td>55</td><td>52</td><td>49</td><td>50</td><td>46</td><td>54</td></tr><tr><th>بعد از دوره</th><td>60</td><td>53</td><td>48</td><td>51</td><td>42</td><td>58</td></tr></table>
+  <ol class="opts"><li data-n="۱">۱٫۵</li><li data-n="۲">۱٫۸</li><li data-n="۳">۹</li><li data-n="۴">۱۰٫۸</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    <span class="f">d = 5, 1, −1, 1, −4, 4</span> · <span class="f">Σd = 6 ⟹ d̄ = 1</span> · <span class="f">Σd² = 25+1+1+1+16+16 = 60</span><br>
+    <span class="f">s<sub>d</sub>² = (60 − 6×1)/5 = 10.8</span><br>
+    <span class="f">Var(d̄) = 10.8/6 = 1.8</span>. جواب <b>گزینه ۲</b>. گزینه ۱۰٫۸ دامه چون واریانس d هست، نه واریانس آماره.
+  </div></details>
+</div>
+
+<div class="q" data-a="2">
+  <div class="src"><b>۱۴۰۵ — سؤال ۸</b></div>
+  <p>ادعا شده است: «پرداخت پاداش بر رضایت شغلی کارکنان سازمان الف اثر ندارد». رضایت شغلی نمونه تصادفی ۶ نفر از کارکنان این سازمان قبل و بعد از پرداخت پاداش به‌صورت زیر است. با فرض نرمال بودن توزیع نمرات رضایت شغلی کارکنان و مستقل بودن رضایت شغلی کارکنان از هم، آماره آزمون مناسب برای آزمون ادعای مطرح‌شده چقدر است؟</p>
+  <table><tr><th>قبل از پرداخت پاداش</th><td>5</td><td>6</td><td>0</td><td>9</td><td>2</td><td>5</td></tr><tr><th>بعد از پرداخت پاداش</th><td>7</td><td>4</td><td>1</td><td>8</td><td>3</td><td>10</td></tr></table>
+  <ol class="opts"><li data-n="۱">۱٫۲</li><li data-n="۲">۱</li><li data-n="۳">۰٫۲</li><li data-n="۴">۰٫۸۳</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    <span class="f">d = 2, −2, 1, −1, 1, 5</span> · <span class="f">Σd = 6 ⟹ d̄ = 1</span> · <span class="f">Σd² = 4+4+1+1+1+25 = 36</span><br>
+    <span class="f">s<sub>d</sub>² = (36 − 6)/5 = 6</span> · <span class="f">s<sub>d</sub>/√n = √(6/6) = 1</span><br>
+    <span class="f">t = 1/1 = 1</span>. جواب <b>گزینه ۲</b>.
+  </div></details>
+</div>
+
+<!-- ================= 8 ================= -->
+<h2 id="t8">۸. آزمون معنی‌داری ضریب همبستگی <span class="tag">۲ سؤال · تقریباً عین هم</span></h2>
+<p>ضریب همبستگی پیرسون <span class="f">r</span> شدت رابطه <u>خطی</u> بین x و y رو نشون می‌ده و بین −۱ و +۱ است. برای اینکه بفهمیم r نمونه نشون‌دهنده همبستگی واقعی در جامعه هست یا نه، آزمون زیر رو انجام می‌دیم:</p>
+<div class="box formula">
+  <span class="f">H₀: ρ = 0 &nbsp;&nbsp; H₁: ρ ≠ 0</span>
+  <span class="f">t = r·√(n − 2) / √(1 − r²) &nbsp;&nbsp;&nbsp; df = n − 2</span>
+</div>
+<div class="box tip"><b>نکات:</b><br>
+• در رگرسیون ساده، <span class="f">R² = r²</span>. پس اگه R² رو دادن، <span class="f">r = √R²</span> (علامت r همون علامت شیب خطه).<br>
+• آزمون F رگرسیون ساده برابره با <span class="f">F = t²</span>.<br>
+• «جفت نمونه» یعنی n زوج (x, y).</div>
+
+<div class="q" data-a="3">
+  <div class="src"><b>۱۴۰۳ — سؤال ۷</b></div>
+  <p>ادعا شده است: «بین متغیرهای X و Y همبستگی معنی‌داری وجود دارد». اگر ضریب همبستگی ۱۱ جفت نمونه تصادفی انتخاب‌شده از این جامعه برابر ۰٫۶ و توزیع توأم متغیرهای تصادفی X و Y نرمال باشد، مقدار آماره آزمون مناسب کدام است؟</p>
+  <ol class="opts"><li data-n="۱">۳٫۵</li><li data-n="۲">۰٫۷۵</li><li data-n="۳">۲٫۲۵</li><li data-n="۴">۰٫۲۱</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    <span class="f">t = 0.6·√9 / √(1 − 0.36) = 1.8/0.8 = 2.25</span>. جواب <b>گزینه ۳</b>.
+  </div></details>
+</div>
+
+<div class="q" data-a="3">
+  <div class="src"><b>۱۴۰۵ — سؤال ۹</b></div>
+  <p>براساس نمونه ۱۸تایی از یک جامعه نرمال دوبعدی (x, y) داریم: <span class="f">Y = 14 + 2.5X + ε</span> و <span class="f">R² = 0.64</span>. مقدار آماره آزمون برای آزمون معنی‌دار بودن ضریب همبستگی چقدر است؟</p>
+  <ol class="opts"><li data-n="۱">۱۲</li><li data-n="۲">۱۰٫۶</li><li data-n="۳">۵٫۳</li><li data-n="۴">۲</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    شیب مثبته، پس <span class="f">r = +0.8</span>.<br>
+    <span class="f">t = 0.8·√16 / √(1 − 0.64) = 3.2/0.6 = 5.33</span>. جواب <b>گزینه ۳</b>.<br>
+    ضرایب ۱۴ و ۲٫۵ فقط برای گمراه کردن هستن.
+  </div></details>
+</div>
+
+<!-- ================= 9 ================= -->
+<h2 id="t9">۹. رگرسیون خطی ساده <span class="tag">۳ سؤال · هر سه سال</span></h2>
+<p>مدل <span class="f">ŷ = a + bx</span> خطی هست که مجموع مربعات خطا رو کمینه می‌کنه (روش کمترین مربعات). این خط همیشه از نقطه <span class="f">(x̄, ȳ)</span> می‌گذره.</p>
+
+<h3>مجموع‌های پایه</h3>
+<div class="box formula">
+  <span class="f">Sxx = Σx² − n·x̄² &nbsp;&nbsp;|&nbsp;&nbsp; Syy = Σy² − n·ȳ² &nbsp;&nbsp;|&nbsp;&nbsp; Sxy = Σxy − n·x̄·ȳ</span>
+</div>
+
+<h3>ضرایب و رابطه با همبستگی</h3>
+<div class="box formula">
+  <span class="f">b = Sxy / Sxx &nbsp;&nbsp;|&nbsp;&nbsp; a = ȳ − b·x̄</span>
+  <span class="f">r = Sxy / √(Sxx·Syy)</span>
+  <span class="f">b = r · (s<sub>y</sub>/s<sub>x</sub>) &nbsp;⟺&nbsp; r = b · (s<sub>x</sub>/s<sub>y</sub>) = b·√(Sxx/Syy)</span>
+</div>
+<div class="box tip"><b>پرکاربردترین فرمول تستی:</b> <span class="f">b = r·σ<sub>y</sub>/σ<sub>x</sub></span>. هر دو سؤال ۱۴۰۴ و ۱۴۰۵ با همین فرمول یک‌خطی حل می‌شن.</div>
+
+<h3>تجزیه واریانس و آزمون F</h3>
+<div class="box formula">
+  <span class="f">SST = Syy &nbsp;&nbsp;|&nbsp;&nbsp; SSR = b·Sxy = b²·Sxx &nbsp;&nbsp;|&nbsp;&nbsp; SSE = SST − SSR</span>
+  <span class="f">R² = SSR/SST = r²</span>
+  <span class="f">F = (SSR/1) / (SSE/(n−2)) &nbsp;&nbsp; با df = (1, n−2)</span>
+</div>
+<div class="box tip"><b>دام چاپی:</b> اگه خط رگرسیون با میانگین‌ها جور درنمیاد، احتمالاً معادله به‌خاطر راست‌به‌چپ برعکس دیده می‌شه. همیشه چک کن که <span class="f">ȳ = a + b·x̄</span> برقرار باشه.</div>
+
+<div class="q" data-a="2">
+  <div class="src"><b>۱۴۰۴ — سؤال ۱۰</b></div>
+  <p>دو متغیر x و y دارای رابطه خطی هستند. براساس اطلاعات زیر، ضریب همبستگی بین دو متغیر x و y چقدر است؟<br>
+  <span class="f">b̂ = 1.8, n = 10, Σx² = 185, Σy² = 234, x̄ = 4, ȳ = 3</span></p>
+  <ol class="opts"><li data-n="۱">۰٫۸۱</li><li data-n="۲">۰٫۷۵</li><li data-n="۳">۰٫۶۷</li><li data-n="۴">۰٫۴۴</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    <span class="f">Sxx = 185 − 10×16 = 25</span> · <span class="f">Syy = 234 − 10×9 = 144</span><br>
+    <span class="f">r = b·√(Sxx/Syy) = 1.8 × 5/12 = 0.75</span>. جواب <b>گزینه ۲</b>.
+  </div></details>
+</div>
+
+<div class="q" data-a="3">
+  <div class="src"><b>۱۴۰۵ — سؤال ۱۰</b></div>
+  <p>براساس نمونه ۱۰تایی از یک جامعه نرمال دوبعدی (x, y) داریم: <span class="f">σ<sub>x</sub> = 2</span>، <span class="f">σ<sub>y</sub> = 8</span> و <span class="f">r<sub>xy</sub> = 0.9</span>. شیب خط رگرسیون y براساس x چقدر است؟</p>
+  <ol class="opts"><li data-n="۱">۷٫۲</li><li data-n="۲">۶٫۵</li><li data-n="۳">۳٫۶</li><li data-n="۴">۳٫۲</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    <span class="f">b = r·σ<sub>y</sub>/σ<sub>x</sub> = 0.9 × 8/2 = 3.6</span>. جواب <b>گزینه ۳</b>.
+    <div class="note">دام: «x براساس y» یعنی <span class="f">r·σ<sub>x</sub>/σ<sub>y</sub> = 0.225</span>. همیشه دقت کن کدوم متغیر وابسته‌ست.</div>
+  </div></details>
+</div>
+
+<div class="q" data-a="3">
+  <div class="src"><b>۱۴۰۳ — سؤال ۹</b></div>
+  <p>براساس ۸ نمونه تصادفی، رابطه خطی بین دو متغیر x و y به‌صورت <span class="f">ŷ = 5 − 2x</span> تعریف شده است. اگر <span class="f">x̄ = 1.75</span>، <span class="f">ȳ = 1.5</span>، <span class="f">Σy² = 165</span> و <span class="f">Σxy = 7.5</span> باشد، مقدار آماره آزمون F برای برقراری رابطه خطی بین x و y کدام است؟</p>
+  <ol class="opts"><li data-n="۱">۰٫۶۳</li><li data-n="۲">۰٫۷۴</li><li data-n="۳">۱٫۳۵</li><li data-n="۴">۱٫۶</li></ol>
+  <details class="sol"><summary>حل تشریحی</summary><div>
+    چک: <span class="f">5 − 2×1.75 = 1.5 = ȳ</span> ✓<br>
+    <span class="f">SST = 165 − 8×2.25 = 147</span><br>
+    <span class="f">Sxy = 7.5 − 8×1.75×1.5 = −13.5</span> · <span class="f">SSR = b·Sxy = (−2)(−13.5) = 27</span><br>
+    <span class="f">SSE = 147 − 27 = 120</span> · <span class="f">F = 27 / (120/6) = 1.35</span>. جواب <b>گزینه ۳</b>.
+    <div class="note">در دفترچه معادله به‌شکل «y = 2x − 5» دیده می‌شه. ولی با ȳ = 1.5 فقط ŷ = 5 − 2x جور درمیاد.</div>
+  </div></details>
+</div>
+
+<!-- ================= summary ================= -->
+<h2 id="sum">برگه خلاصه فرمول‌ها (مرور شب امتحان)</h2>
+<table style="width:100%">
+<tr><th>مبحث</th><th>فرمول کلیدی</th></tr>
+<tr><td>میانگین همساز وزنی</td><td class="f">H = Σw / Σ(w/x)</td></tr>
+<tr><td>میانه طبقه‌بندی‌شده</td><td class="f">L + ((N/2 − F<sub>قبل</sub>)/f)·h</td></tr>
+<tr><td>چولگی بولی</td><td class="f">(Q₃ + Q₁ − 2Me)/(Q₃ − Q₁)</td></tr>
+<tr><td>احتمال کل / بیز</td><td class="f">P(A) = ΣP(Bᵢ)P(A|Bᵢ) ; P(Bᵢ|A) = P(Bᵢ)P(A|Bᵢ)/P(A)</td></tr>
+<tr><td>دوجمله‌ای منفی</td><td class="f">C(k−1, r−1) pʳ qᵏ⁻ʳ</td></tr>
+<tr><td>پواسون</td><td class="f">P(X≥2) = 1 − e<sup>−λ</sup>(1+λ)</td></tr>
+<tr><td>واریانس x̄</td><td class="f">σ²/n · (N−n)/(N−1)</td></tr>
+<tr><td>واریانس p̂</td><td class="f">pq/n · (N−n)/(N−1)</td></tr>
+<tr><td>MSE</td><td class="f">Var + bias²</td></tr>
+<tr><td>حجم نمونه نسبت</td><td class="f">n = z²pq/e²</td></tr>
+<tr><td>فاصله اطمینان σ₁²/σ₂²</td><td class="f">[(s₁²/s₂²)/F<sub>α/2,n₁−1,n₂−1</sub> , (s₁²/s₂²)·F<sub>α/2,n₂−1,n₁−1</sub>]</td></tr>
+<tr><td>t زوجی</td><td class="f">t = d̄/(s<sub>d</sub>/√n)</td></tr>
+<tr><td>t همبستگی</td><td class="f">r√(n−2)/√(1−r²)</td></tr>
+<tr><td>شیب رگرسیون</td><td class="f">b = Sxy/Sxx = r·s<sub>y</sub>/s<sub>x</sub></td></tr>
+<tr><td>F رگرسیون</td><td class="f">SSR/(SSE/(n−2)) ; SSR = b·Sxy</td></tr>
+</table>
+
+<p style="color:var(--mute);font-size:.85rem;margin-top:30px">دو سؤالی که در این جزوه نیامده‌اند: آزمون نسبت (۱۴۰۴ س۹) و کای‌دو نیکویی برازش (۱۴۰۳ س۱۰). منبع کلیدها: کلید رسمی سازمان سنجش (کلید ۱۴۰۳ اولیه است).</p>
+</div>
+
+<div id="score">امتیاز: <span id="sc">0 / 0</span><button id="reset">از نو</button></div>
+
+<script>
+  const qs = document.querySelectorAll('.q');
+  const sc = document.getElementById('sc');
+  let right = 0, tried = 0;
+  const show = () => sc.textContent = right + ' / ' + tried + ' (از ' + qs.length + ')';
+  qs.forEach(q => {
+    const lis = q.querySelectorAll('.opts li');
+    lis.forEach((li, i) => li.addEventListener('click', () => {
+      if (q.classList.contains('done')) return;
+      q.classList.add('done');
+      const a = +q.dataset.a - 1;
+      tried++;
+      if (i === a) right++; else li.classList.add('bad');
+      lis[a].classList.add('ok');
+      q.querySelector('details').open = true;
+      show();
+    }));
+  });
+  document.getElementById('reset').onclick = () => {
+    right = tried = 0;
+    qs.forEach(q => { q.classList.remove('done'); q.querySelectorAll('li').forEach(l => l.classList.remove('ok','bad')); q.querySelector('details').open = false; });
+    show();
+  };
+  show();
+</script>
+</body>
+</html>

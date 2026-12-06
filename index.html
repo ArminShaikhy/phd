@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f2328"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-512.png"><script src="app.js" defer></script>
+<title>منوی جزوه‌ها، دکتری مدیریت (۲۱۶۲)</title>
+<style>
+@font-face{font-family:Dana;src:url("DanaVF.woff") format("woff");font-weight:100 900;font-display:swap}
+  :root{--bg:#fbfaf7;--card:#fff;--ink:#1f2328;--mute:#667085;--line:#e4e2dc;--warnbg:#fff6dd}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Dana,Vazirmatn,"Vazir",Tahoma,"Segoe UI",sans-serif;line-height:1.9;font-size:16px}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+  h1{font-size:1.7rem;margin:0 0 4px}
+  h2{font-size:1.3rem;margin:40px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+  .mute{color:var(--mute)}
+  a{color:inherit}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}
+  .tip{background:var(--warnbg);border-color:#f0dca0}
+  .bar{height:10px;background:#eceae4;border-radius:6px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:6px;transition:width .25s}
+  #total .bar{height:14px}
+  #total .bar i{background:var(--ink)}
+  .cards{display:grid;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--c);border-radius:12px;padding:14px 18px}
+  .card .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+  .card h3{margin:0;font-size:1.15rem;color:var(--c)}
+  .card .open{background:var(--c);color:#fff;text-decoration:none;border-radius:20px;padding:3px 16px;font-size:.9rem}
+  .stats{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--mute);margin:6px 0 8px}
+  .stats b{color:var(--ink)}
+  .card .bar i{background:var(--c)}
+  .pc{font-size:.82rem;color:var(--mute)}
+  details{margin-top:8px}
+  summary{cursor:pointer;color:var(--c);font-size:.92rem}
+  ul.tp{list-style:none;padding:0;margin:6px 0 0;columns:2;column-gap:20px}
+  ul.tp li{break-inside:avoid;font-size:.92rem}
+  ul.tp label{cursor:pointer}
+  ul.tp input{accent-color:var(--c);vertical-align:middle;margin-inline-end:4px}
+  ul.tp li.done a{color:var(--mute);text-decoration:line-through}
+  table{border-collapse:collapse;width:100%;margin:8px 0}
+  td,th{border:1px solid var(--line);padding:5px 10px;text-align:center;vertical-align:middle}
+  th{background:#f3f2ee}
+  ol.plan li{margin-bottom:6px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+  #reset{border:1px solid var(--line);background:#fff;border-radius:16px;padding:2px 12px;font:inherit;font-size:.82rem;cursor:pointer}
+  @media (max-width:600px){ul.tp{columns:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>جزوه‌های دکتری مدیریت، کد ۲۱۶۲</h1>
+<p class="mute">گرایش مدیریت فناوری اطلاعات · سؤال‌های واقعی ۱۴۰۳ تا ۱۴۰۵ · کلیدها با کلید رسمی سنجش مقایسه شده‌اند</p>
+
+<div class="box" id="total">
+  <div style="display:flex;justify-content:space-between;align-items:center"><b>پیشرفت کل</b><span><span class="pc" id="tpc"></span> <button id="reset">صفر کردن</button></span></div>
+  <div class="bar"><i id="tbar"></i></div>
+  <div class="pc" style="margin-top:4px">هر مبحثی که خواندی و تست‌هایش را زدی تیک بزن. تیک‌ها در همین مرورگر ذخیره می‌شوند.</div>
+</div>
+
+<h2>درس‌ها</h2>
+<div class="cards" id="cards"></div>
+
+<h2>برنامهٔ مطالعه</h2>
+<div class="box">
+<b>چرا این ترتیب؟</b> ضریب دروس تخصصی ۴ است و ۸۰ سؤال دارد. زبان ضریب ۱ و ۴۰ سؤال دارد. پس <b>هر سؤال تخصصی حدود دو برابر یک سؤال زبان</b> ارزش دارد. درس‌ها به ترتیب سهم از نمره و تکرارپذیری مرتب شده‌اند:
+<table>
+<tr><th>درس</th><th>سؤال</th><th>سهم از کل نمره*</th><th>سؤال تقریباً تکراری</th><th>اولویت</th></tr>
+<tr><td><span class="dot" style="background:#b4531a"></span>MIS و مدیریت دانش</td><td>۴۰</td><td>حدود ۳۳٪</td><td>۳۴٪</td><td><b>۱</b></td></tr>
+<tr><td><span class="dot" style="background:#1d5fa8"></span>آمار</td><td>۱۰</td><td>حدود ۸٪</td><td><b>۴۳٪</b></td><td><b>۲</b> (کوتاه و پربازده)</td></tr>
+<tr><td><span class="dot" style="background:#7a3e9d"></span>مبانی سازمان و مدیریت</td><td>۱۸</td><td>حدود ۱۵٪</td><td>۲۸٪</td><td>۳</td></tr>
+<tr><td><span class="dot" style="background:#0f7a5f"></span>مدیریت اسلامی</td><td>۱۲</td><td>حدود ۱۰٪</td><td>۳۳٪</td><td>۴</td></tr>
+<tr><td><span class="dot" style="background:#0f6e6e"></span>زبان</td><td>۴۰</td><td>حدود ۱۷٪</td><td>حدود ۳٪</td><td>هر روز، موازی</td></tr>
+</table>
+<div class="pc">* با فرض ضریب تخصصی ۴، زبان ۱ و استعداد تحصیلی ۱ (استعداد حدود ۱۷٪ باقی‌مانده است). ضریب‌ها را در دفترچهٔ رسمی همان سال چک کن.</div>
+</div>
+
+<div class="box">
+<b>چهار مرحله:</b>
+<ol class="plan">
+<li><b>یادگیری (حدود ۶۰٪ وقت):</b> به ترتیب اولویت بالا جلو برو. هر مبحث: اول درس را بخوان، بعد تست‌هایش را بدون نگاه به جواب بزن، بعد توضیح غلط‌ها را بخوان. وقتی امتیاز آن مبحث بالای ۷۰٪ شد، تیکش را بزن.</li>
+<li><b>زبان، هر روز ۳۰ تا ۴۵ دقیقه، موازی با مرحلهٔ ۱:</b> ۲۰ دقیقه <a href="loghat-zaban.html">لیست لغت</a> (حالت «پنهان کردن معنی» و آزمونک)، بقیه یک مبحث گرامر یا یک متن از <a href="jozve-zaban.html">جزوهٔ زبان</a>.</li>
+<li><b>مرور (حدود ۲۵٪ وقت):</b> برگهٔ خلاصهٔ آخر هر جزوه را بخوان: <a href="jozve-amar.html#sum">فرمول‌های آمار</a> و <a href="jozve-eslami.html#sum">کلیدواژه‌های اسلامی</a>. بعد همهٔ تست‌ها را با دکمهٔ «از نو» دوباره بزن و فقط روی غلط‌ها وقت بگذار.</li>
+<li><b>شبیه‌سازی (حدود ۱۵٪ وقت):</b> دفترچهٔ یک سال کامل (پوشه‌های 1403، 1404 و 1405) را با زمان واقعی بزن: تخصصی ۸۰ سؤال در ۱۰۵ دقیقه، زبان ۴۰ سؤال در ۴۰ دقیقه. نمرهٔ منفی را هم حساب کن.</li>
+</ol>
+</div>
+
+<div class="box tip"><b>قانون نمرهٔ منفی:</b> هر غلط یک‌سوم نمره کم می‌کند. اگر نمی‌توانی حداقل دو گزینه را حذف کنی، نزن. لغت‌های سؤال ۲۳ تا ۳۰ زبان را هم اگر نمی‌شناسی، سریع رد کن.</div>
+
+<h2>تخمین درصد اگر جزوه‌ها کامل یاد گرفته شوند</h2>
+<div class="box">
+<table>
+<tr><th>درس</th><th>درصد تخمینی</th></tr>
+<tr><td>آمار</td><td>۵۰ تا ۶۵٪</td></tr>
+<tr><td>MIS و مدیریت دانش</td><td>۴۰ تا ۵۵٪</td></tr>
+<tr><td>مبانی سازمان و مدیریت</td><td>۳۵ تا ۵۰٪</td></tr>
+<tr><td>مدیریت اسلامی</td><td>۳۵ تا ۵۰٪</td></tr>
+<tr><td><b>کل تخصصی (میانگین وزنی)</b></td><td><b>حدود ۳۹ تا ۵۴٪</b></td></tr>
+<tr><td>زبان</td><td>۳۰ تا ۵۰٪</td></tr>
+</table>
+<div class="pc">بر اساس کارنامه‌های ۱۴۰۴ گرایش بازرگانی (منبع: سایت‌های مشاوره، نه سنجش): تخصصی حدود ۴۰ تا ۴۵٪ به رتبهٔ حدود ۲۰ تا ۵۰ رسیده است. حدود ۴۸ تا ۵۲٪ به رتبهٔ زیر ۱۰ رسیده است. حدود ۳۰٪ به رتبهٔ حدود ۱۰۰ تا ۲۵۰ رسیده است. این اعداد برای گرایش شما فقط یک راهنمای تقریبی‌اند. رتبهٔ کتبی هم فقط اجازهٔ مصاحبه است و نمرهٔ نهایی معمولاً ۵۰٪ کتبی و ۵۰٪ مصاحبه و سوابق است.</div>
+</div>
+</div>
+
+<script>
+const SUBS = [{"f": "jozve-mis-km.html", "t": "MIS و مدیریت دانش", "c": "#b4531a", "eq": "۴۰ سؤال تخصصی (۱۶۱ تا ۲۰۰)", "rep": "۹۶٪", "same": "۳۴٪", "hq": "۱۲۰", "topics": [["M3", "۱. داده، پایگاه داده و تحلیل"], ["M2", "۲. زیرساخت فناوری اطلاعات و رایانش ابری"], ["M1", "۳. اخلاق، حریم خصوصی و امنیت"], ["M5", "۴. مبانی سیستم اطلاعاتی و سازمان"], ["M4", "۵. انواع سیستم‌ها و کاربردهای سازمانی"], ["M7", "۶. فناوری‌های نوظهور و تجارت الکترونیک"], ["M6", "۷. همکاری و کسب‌وکار اجتماعی"], ["M8", "۸. توسعه سیستم"], ["K5", "۹. سیستم‌های دانشی و هوش مصنوعی"], ["K1", "۱۰. انواع دانش و دیدگاه‌ها"], ["K2", "۱۱. خلق و تسهیم دانش (مدل SECI نوناکا)"], ["K4", "۱۲. اثرات مدیریت دانش"], ["K3", "۱۳. بنیادها و زیرساخت مدیریت دانش"], ["K6", "۱۴. مفاهیم، ابزارها و فرهنگ مدیریت دانش"]]}, {"f": "jozve-amar.html", "t": "آمار و کاربرد آن در مدیریت", "c": "#1d5fa8", "eq": "۱۰ سؤال تخصصی", "rep": "۹۳٪", "same": "۴۳٪", "hq": "۲۸", "topics": [["t1", "۱. آمار توصیفی"], ["t2", "۲. احتمال شرطی، احتمال کل و قضیه بیز"], ["t3", "۳. متغیر تصادفی و توزیع‌ها"], ["t4", "۴. توزیع پواسون"], ["t5", "۵. توزیع نمونه‌گیری"], ["t6", "۶. برآورد و فاصله اطمینان"], ["t7", "۷. آزمون t زوجی (نمونه‌های وابسته)"], ["t8", "۸. آزمون معنی‌داری ضریب همبستگی"], ["t9", "۹. رگرسیون خطی ساده"], ["sum", "برگه خلاصه فرمول‌ها (مرور شب امتحان)"]]}, {"f": "jozve-mabani.html", "t": "مبانی سازمان و مدیریت", "c": "#7a3e9d", "eq": "۱۸ سؤال تخصصی", "rep": "۷۶٪", "same": "۲۸٪", "hq": "۵۴", "topics": [["t1", "۱. رهبری"], ["t2", "۲. نظریه‌های سازمان و محیط"], ["t3", "۳. ساختار سازمانی"], ["t4", "۴. سبک‌های تصمیم‌گیری (مدل رو و میسون)"], ["t5", "۵. فناوری"], ["t6", "۶. نقش‌های مدیر (مینتزبرگ و ادیزس)"], ["t7", "۷. چرخه حیات سازمان"], ["t8", "۸. نظریه‌های انگیزش"], ["t9", "۹. کنترل"], ["t10", "۱۰. بوروکراسی و کژکارکردهای آن"], ["t11", "۱۱. انواع برنامه‌ریزی"], ["t12", "۱۲. چارچوب ارزش‌های رقابتی (کویین و رورباخ) و فرهنگ"], ["t13", "۱۳. تعارض و مذاکره"], ["t14", "۱۴. سؤال‌هایی که فقط یک سال اومدن"]]}, {"f": "jozve-eslami.html", "t": "مدیریت از دیدگاه اسلام", "c": "#0f7a5f", "eq": "۱۲ سؤال تخصصی", "rep": "۸۹٪", "same": "۳۳٪", "hq": "۳۶", "topics": [["t1", "۱. فقه حکومتی و منابع فقه"], ["t2", "۲. رهبری در سیره نبوی و نهج‌البلاغه"], ["t3", "۳. تولید علم دینی و روش‌شناسی"], ["t4", "۴. اندیشمندان مسلمان"], ["t5", "۵. مبانی اعتقادی"], ["t6", "۶. کنترل و سازمان آخرت‌گرا"], ["t7", "۷. معرفت‌شناسی"], ["t8", "۸. جامعه دینی"], ["t9", "۹. سؤال‌هایی که فقط یک سال اومدن"], ["sum", "برگه کلیدواژه‌ها (مرور شب امتحان)"]]}, {"f": "jozve-zaban.html", "t": "زبان انگلیسی", "c": "#0f6e6e", "eq": "۴۰ سؤال (ضریب ۱)", "rep": "حدود ۶۵٪", "same": "حدود ۳٪", "hq": "۱۲۰", "topics": [["G1", "۱. فعل اصلی، مصدر و gerund"], ["G2", "۲. ریزه‌کاری‌ها"], ["G3", "۳. جمله‌وارهٔ موصولی"], ["G4", "۴. شرطی و افعال وجهی گذشته"], ["G5", "۵. مقایسه و so/such"], ["G6", "۶. ربط‌دهنده‌ها و تضاد"], ["G7", "۷. وارونگی (Inversion)"], ["G8", "۸. جمله‌های بلند (سؤال‌های ۹ تا ۱۴)"], ["V1", "۹. لغت عمومی (سؤال‌های ۱۵ تا ۲۲)"], ["V2", "۱۰. لغت پیشرفته (سؤال‌های ۲۳ تا ۳۰)"], ["R0", "۱۱. شش تیپ سؤال و روش جواب"], ["P03a", "۱۴۰۳: متن ۱ (هوش شهودی و هوش مصنوعی)"], ["P03b", "۱۴۰۳: متن ۲ (شرق‌شناسی دورهٔ رمانتیک)"], ["P04a", "۱۴۰۴: متن ۱ (تاریخچهٔ رسانه‌های اجتماعی)"], ["P04b", "۱۴۰۴: متن ۲ (تاریخچهٔ اندام مصنوعی)"], ["P05a", "۱۴۰۵: متن ۱ (راهنمایی دانشجوی دکتری)"], ["P05b", "۱۴۰۵: متن ۲ (تلسکوپ جیمز وب)"], ["__vocab", "لیست لغت (loghat-zaban.html)"]]}];
+const fa = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const KEY = 'phd-menu-done';
+let store = null; try { store = window.localStorage; } catch (e) {} // ponytail: no storage (some viewers) → ticks just aren't kept
+const done = new Set(JSON.parse(store?.getItem(KEY) || '[]'));
+const save = () => store?.setItem(KEY, JSON.stringify([...done]));
+
+document.getElementById('cards').innerHTML = SUBS.map((s, si) => `
+<div class="card" style="--c:${s.c}">
+  <div class="hd"><h3>${s.t}</h3><a class="open" href="${s.f}">باز کردن جزوه</a></div>
+  <div class="stats"><span>در آزمون: <b>${s.eq}</b></span><span>مبحث تکراری: <b>${s.rep}</b></span><span>تقریباً همان سؤال: <b>${s.same}</b></span><span>سؤال در جزوه: <b>${s.hq}</b></span></div>
+  <div class="bar"><i></i></div><div class="pc"></div>
+  <details><summary>مبحث‌ها</summary><ul class="tp">${s.topics.map(([id, name]) => {
+    const k = s.f + '#' + id, href = id === '__vocab' ? 'loghat-zaban.html' : k;
+    return `<li data-k="${k}"><label><input type="checkbox"></label> <a href="${href}">${name}</a></li>`;
+  }).join('')}</ul></details>
+</div>`).join('');
+
+function render() {
+  let all = 0, n = 0;
+  document.querySelectorAll('.card').forEach(card => {
+    const lis = [...card.querySelectorAll('li')];
+    let d = 0;
+    lis.forEach(li => { const on = done.has(li.dataset.k); li.classList.toggle('done', on); li.querySelector('input').checked = on; if (on) d++; });
+    card.querySelector('.bar i').style.width = (100 * d / lis.length) + '%';
+    card.querySelector('.pc').textContent = `${fa(d)} از ${fa(lis.length)} مبحث خوانده شده`;
+    all += lis.length; n += d;
+  });
+  document.getElementById('tbar').style.width = (100 * n / all) + '%';
+  document.getElementById('tpc').textContent = `${fa(Math.round(100 * n / all))}٪ (${fa(n)} از ${fa(all)} مبحث)`;
+}
+document.getElementById('cards').addEventListener('change', e => {
+  const k = e.target.closest('li').dataset.k;
+  e.target.checked ? done.add(k) : done.delete(k); save(); render();
+});
+document.getElementById('reset').onclick = () => { if (confirm('همهٔ تیک‌ها پاک شود؟')) { done.clear(); save(); render(); } };
+render();
+</script>
+</body>
+</html>

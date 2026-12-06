@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f2328"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-512.png"><script src="app.js" defer></script>
+<title>لیست لغت پرتکرار زبان دکتری</title>
+<style>
+@font-face{font-family:Dana;src:url("DanaVF.woff") format("woff");font-weight:100 900;font-display:swap}
+  :root{--bg:#fbfaf7;--card:#fff;--ink:#1f2328;--mute:#667085;--line:#e4e2dc;--acc:#0f6e6e;--accbg:#e6f4f3;--ok:#1a7f37;--okbg:#e9f6ec;--bad:#c4302b;--badbg:#fdecea;--warnbg:#fff6dd}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Dana,Vazirmatn,"Vazir",Tahoma,"Segoe UI",sans-serif;line-height:1.8;font-size:16px}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 18px 80px}
+  h1{font-size:1.6rem;margin:0 0 4px}
+  .mute{color:var(--mute)}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}
+  .tip{background:var(--warnbg);border-color:#f0dca0}
+  .bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+  .bar button,.bar label{border:1px solid var(--line);background:#fff;border-radius:20px;padding:3px 12px;font:inherit;font-size:.88rem;cursor:pointer}
+  .bar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+  .bar input[type=search]{flex:1;min-width:160px;border:1px solid var(--line);border-radius:20px;padding:4px 14px;font:inherit;direction:ltr}
+  #stat{font-size:.85rem;color:var(--mute)}
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:12px}
+  .w{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;position:relative}
+  .w.known{opacity:.5}
+  .w .en{direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif;font-size:1.08rem;font-weight:bold}
+  .w .en small{font-weight:normal;color:var(--mute);font-size:.75rem;margin-left:6px}
+  .w .fa{margin-top:2px}
+  .w .nt{font-size:.78rem;color:var(--acc)}
+  .w .nt span{direction:ltr;unicode-bidi:isolate}
+  .hide .w:not(.show) .fa,.hide .w:not(.show) .nt{filter:blur(6px);user-select:none}
+  .w input{position:absolute;top:10px;right:10px;width:18px;height:18px;cursor:pointer}
+  .tg{display:inline-block;font-size:.7rem;border-radius:10px;padding:0 7px;margin-inline-end:4px}
+  .tg.e{background:#fde2cf;color:#9a3d00}.tg.a{background:#e3e0fb;color:#4a3aa8}.tg.g{background:var(--accbg);color:var(--acc)}
+  #quiz{display:none}
+  #quiz .qw{direction:ltr;text-align:center;font-family:Georgia,serif;font-size:2rem;font-weight:bold;margin:10px 0}
+  #quiz .op{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #quiz .op button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px;font:inherit;cursor:pointer}
+  #quiz .op button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:bold}
+  #quiz .op button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  #quiz .nx{margin-top:12px;text-align:center}
+  #quiz .nx button{background:var(--acc);color:#fff;border:0;border-radius:20px;padding:6px 24px;font:inherit;cursor:pointer}
+  @media (max-width:600px){#quiz .op{grid-template-columns:1fr}}
+  @media print{.bar,#quiz{display:none!important}.hide .w .fa,.hide .w .nt{filter:none}.list{grid-template-columns:1fr 1fr}.w{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>لیست لغت پرتکرار، زبان عمومی دکتری</h1>
+<p class="mute">برای سؤال‌های ۱۵ تا ۳۰ (Vocabulary) و درک مطلب</p>
+
+<div class="box tip">
+<b>این لیست سه بخش دارد:</b>
+<ul style="margin:4px 0">
+<li><span class="tg e">آزمون</span> همهٔ لغت‌های مهمی که در ۱۴۰۳ تا ۱۴۰۵ آمده‌اند: جواب‌ها (با ✓)، گزینه‌های انحرافی و لغت‌های کلیدی متن‌ها. برای سؤال‌هایی که خود لغت جواب بوده، همایندش هم آمده.</li>
+<li><span class="tg a">پیشرفته</span> لغت‌های سطح GRE که در تست‌های سخت (۲۳ تا ۳۰) و گزینه‌های انحرافی بیشتر می‌آیند.</li>
+<li><span class="tg g">عمومی</span> لغت‌های آکادمیک پرکاربرد (AWL) برای سؤال‌های ۱۵ تا ۲۲ و متن‌ها.</li>
+</ul>
+لغت‌های مستقیم آزمون از دفترچه‌ها درآمده‌اند. دو بخش دیگر انتخاب من است از لغت‌های رایج این سطح، نه شمارش آماری. در سه سال تقریباً هیچ لغتی تکرار نشده، پس این لیست «احتمال» را بالا می‌برد، تضمین نیست.<br>
+<b>روش کار:</b> «پنهان کردن معنی» را روشن کن و هر لغتی را که بلدی تیک بزن. تیک‌ها در همین مرورگر ذخیره می‌شوند. بعد فیلتر «بلد نیستم» و حالت آزمونک را بزن.
+</div>
+
+<div class="bar">
+  <button data-f="all" class="on">همه</button>
+  <button data-f="e">آزمون</button>
+  <button data-f="a">پیشرفته</button>
+  <button data-f="g">عمومی</button>
+  <button data-f="u">بلد نیستم</button>
+  <label><input type="checkbox" id="hide"> پنهان کردن معنی</label>
+  <button id="qbtn">آزمونک</button>
+  <input type="search" id="s" placeholder="search…">
+  <span id="stat"></span>
+</div>
+
+<div id="quiz" class="box">
+  <div class="mute" id="qinfo"></div>
+  <div class="qw" id="qw"></div>
+  <div class="op" id="qop"></div>
+  <div class="nx"><button id="qnext">بعدی</button></div>
+</div>
+
+<div class="list" id="list"></div>
+</div>
+
+<script type="text/plain" id="raw">#e
+reckless|adj|بی‌پروا، بی‌ملاحظه|reckless disregard · ۱۴۰۳ ✓
+squander|v|هدر دادن، تلف کردن|squander opportunities · ۱۴۰۳ ✓
+propitiatory|adj|دلجویانه، آشتی‌جویانه|a propitiatory gesture · ۱۴۰۳ ✓
+fracas|n|هیاهو، دعوای پرسروصدا|۱۴۰۳ ✓
+fulmination|n|حملهٔ تند لفظی، تقبیح شدید|۱۴۰۳ ✓
+understate|v|کم جلوه دادن|understate the extent · ۱۴۰۳ ✓
+ingredient|n|جزء، مادهٔ تشکیل‌دهنده|۱۴۰۳ ✓
+shallow|adj|کم‌عمق، سطحی|۱۴۰۳ ✓
+charity|n|نیکوکاری، خیریه|۱۴۰۳ ✓
+scratch|v|خاراندن، خراشیدن|scratch the surface · ۱۴۰۳ ✓
+felicitous|adj|بجا، خوش‌بیان|۱۴۰۳
+debilitated|adj|ضعیف‌شده، ناتوان|۱۴۰۳
+seasonable|adj|به‌موقع، مناسب فصل|۱۴۰۳
+mandate|v|الزامی کردن، دستور دادن|۱۴۰۳
+materialize|v|تحقق یافتن، عملی شدن|۱۴۰۳
+vindicate|v|تبرئه کردن، درستیِ چیزی را ثابت کردن|۱۴۰۳
+rapacious|adj|حریص، طماع|۱۴۰۳
+misogynistic|adj|زن‌ستیزانه|۱۴۰۳
+pellucid|adj|شفاف، روشن|۱۴۰۳ (pellucidity)
+placid|adj|آرام، ساکن|۱۴۰۳ (placidity)
+attenuation|n|تضعیف، کاهش|۱۴۰۳
+equivocation|n|دوپهلوگویی، طفره|۱۴۰۳
+ataraxia|n|آرامش خاطر|۱۴۰۳
+panache|n|جسارت و شیک‌نمایی|۱۴۰۳
+caress|v|نوازش کردن|۱۴۰۳
+uncharted|adj|ناشناخته، نقشه‌برداری‌نشده|۱۴۰۳
+potable|adj|آشامیدنی|potable water · ۱۴۰۳
+solemnity|n|وقار، جدیت|۱۴۰۳
+contemplation|n|تأمل، اندیشه|۱۴۰۳
+potion|n|معجون|۱۴۰۳
+illuminate|v|روشن کردن، روشن ساختن موضوع|۱۴۰۳
+persistently|adv|پیوسته، مدام|۱۴۰۳ متن
+exclusively|adv|منحصراً، فقط|۱۴۰۳ متن
+quirk|n|خصلت عجیب، عادت غریب|human quirks · ۱۴۰۳ متن
+belated|adj|دیرهنگام|۱۴۰۳ متن
+pre-eminence|n|برتری، تفوق|۱۴۰۳ متن
+garner|v|گردآوردن، کسب کردن|۱۴۰۳ متن
+befall|v|(اتفاق بد) برای کسی پیش آمدن|۱۴۰۳ متن
+inhibit|v|بازداشتن، مهار کردن|۱۴۰۳ متن
+mutual|adj|متقابل، دوجانبه|mutual respect · ۱۴۰۴ ✓
+entertain|v|(فکری را) در ذهن سنجیدن؛ سرگرم کردن|entertain a thought · ۱۴۰۴ ✓
+tide|n|جزر و مد؛ روند|turn the tide · ۱۴۰۴ ✓
+wade|v|به‌زحمت گذشتن یا خواندن|wade through · ۱۴۰۴ ✓
+paltry|adj|ناچیز، بی‌ارزش|a paltry apology · ۱۴۰۴ ✓
+veneer|n|روکش، ظاهر فریبنده|a veneer of civility · ۱۴۰۴ ✓
+inured|adj|خوگرفته، بی‌حس‌شده (نسبت به سختی)|inured to · ۱۴۰۴ ✓
+febrile|adj|تب‌آلود، پرشور و هیجان|febrile intensity · ۱۴۰۴ ✓
+incentive|n|انگیزه، مشوق|۱۴۰۴ ✓
+voluntary|adj|داوطلبانه|۱۴۰۴ ✓
+pursue|v|دنبال کردن، ادامه دادن|pursue one's studies · ۱۴۰۴ ✓
+congenital|adj|مادرزادی|۱۴۰۴
+enrage|v|خشمگین کردن|۱۴۰۴
+dogma|n|جزم، عقیدهٔ تعصبی|۱۴۰۴
+emanate|v|ساطع شدن، نشئت گرفتن|۱۴۰۴
+beckon|v|با اشاره صدا زدن|۱۴۰۴
+ingenuous|adj|ساده‌دل، بی‌شیله‌پیله|(≠ ingenious مبتکر) · ۱۴۰۴
+exhaustive|adj|جامع، همه‌جانبه|۱۴۰۴
+paucity|n|کمبود، قلت|۱۴۰۴
+procrastination|n|تعلل، اهمال‌کاری|۱۴۰۴
+cessation|n|توقف، پایان|۱۴۰۴
+pulverize|v|خرد کردن، کوبیدن|۱۴۰۴
+limn|v|ترسیم کردن، توصیف کردن|۱۴۰۴
+galvanize|v|برانگیختن، به حرکت درآوردن|۱۴۰۴
+stolid|adj|بی‌احساس، خونسرد|۱۴۰۴
+insolvent|adj|ورشکسته|۱۴۰۴
+captious|adj|ایرادگیر، خرده‌گیر|۱۴۰۴
+devious|adj|فریبکار، حیله‌گر|۱۴۰۴
+anthology|n|گلچین، مجموعهٔ آثار|۱۴۰۴
+emergence|n|پیدایش، ظهور|۱۴۰۴ متن
+hollow|adj|توخالی|hollowed-out wood · ۱۴۰۴ متن
+seminal|adj|بنیادین، دوران‌ساز|۱۴۰۴ (گزینه)
+extant|adj|موجود، باقی‌مانده|۱۴۰۴ (گزینه)
+grievous|adj|سخت، دردناک|۱۴۰۴ (گزینه)
+scrutiny|n|بررسی دقیق، موشکافی|put under scrutiny · ۱۴۰۵ ✓
+speculative|adj|گمانه‌زنانه، نظری|۱۴۰۵ ✓
+discretion|n|صلاحدید؛ رازداری|at one's own discretion · ۱۴۰۵ ✓
+modicum|n|مقدار اندک، ذره|a modicum of · ۱۴۰۵ ✓
+reify|v|امر انتزاعی را عینی پنداشتن|۱۴۰۵ ✓
+deleterious|adj|زیان‌بار، مضر|deleterious effect · ۱۴۰۵ ✓
+martinet|n|آدم سخت‌گیر انضباطی|۱۴۰۵ ✓
+contradict|v|مغایر بودن با، نقض کردن|۱۴۰۵ ✓
+exposed|adj|در معرض|exposed to · ۱۴۰۵ ✓
+commendation|n|تقدیر، ستایش|۱۴۰۵
+rubric|n|معیار ارزیابی، سرفصل|۱۴۰۵
+erudite|adj|فاضل، دانشمندانه|۱۴۰۵
+tenable|adj|قابل دفاع|۱۴۰۵
+discreet|adj|رازدار، محتاط|(≠ discrete مجزا) · ۱۴۰۵
+assortment|n|مجموعهٔ متنوع|۱۴۰۵
+misgiving|n|تردید، دلشوره|۱۴۰۵
+insurgency|n|شورش|۱۴۰۵
+enormity|n|شناعت؛ عظمت|۱۴۰۵
+invective|n|ناسزا، حملهٔ لفظی|۱۴۰۵
+mollify|v|آرام کردن، تسکین دادن|۱۴۰۵
+descry|v|(از دور) دیدن، تشخیص دادن|۱۴۰۵
+impugn|v|زیر سؤال بردن، تکذیب کردن|۱۴۰۵
+delectable|adj|لذیذ، دلپذیر|۱۴۰۵
+facetious|adj|شوخ، لوده (نابجا)|۱۴۰۵
+perspicacious|adj|تیزبین، باهوش|۱۴۰۵
+scintilla|n|ذره، کمترین مقدار|۱۴۰۵
+philatelist|n|تمبرشناس، کلکسیونر تمبر|۱۴۰۵
+indispensable|adj|ضروری، چشم‌ناپوشیدنی|۱۴۰۵
+vulnerable|adj|آسیب‌پذیر|۱۴۰۵
+contemptible|adj|پست، نفرت‌انگیز|۱۴۰۵
+deficient|adj|ناقص، کم|۱۴۰۵
+impulsive|adj|تکانشی، بی‌فکر|۱۴۰۵
+convey|v|منتقل کردن، رساندن|۱۴۰۵
+invoke|v|استناد کردن، فراخواندن|۱۴۰۵
+attrition|n|ریزش، فرسایش|attrition risk · ۱۴۰۵ متن
+nascent|adj|نوپا، در حال پیدایش|۱۴۰۵ متن
+coalesce|v|به هم پیوستن، ادغام شدن|۱۴۰۵ متن
+confound|v|گیج کردن؛ رد کردن|۱۴۰۵ متن
+upend|v|واژگون کردن، برهم زدن|۱۴۰۵ متن
+circumspect|adj|محتاط، سنجیده|۱۴۰۵ (گزینه)
+repudiation|n|رد، انکار|۱۴۰۵ (گزینه)
+burgeoning|adj|رو به رشد سریع|۱۴۰۵ (گزینه)
+elucidate|v|روشن کردن، توضیح دادن|۱۴۰۵ (گزینه)
+#a
+abate|v|کاهش یافتن، فروکش کردن|
+aberration|n|انحراف، ناهنجاری|
+abstruse|adj|دشوارفهم|
+accolade|n|تحسین، افتخار|
+acrimonious|adj|تند، کینه‌توزانه|
+adamant|adj|سرسخت، پافشار|
+admonish|v|سرزنش کردن، هشدار دادن|
+adulation|n|ستایش افراطی، چاپلوسی|
+alacrity|n|اشتیاق، چابکی|
+alleviate|v|تسکین دادن، کاهش دادن|
+ambivalent|adj|دودل، دارای احساسات متضاد|
+ameliorate|v|بهبود بخشیدن|
+amenable|adj|پذیرا، حرف‌شنو|
+anachronism|n|ناهمزمانی، چیز منسوخ|
+anomaly|n|ناهنجاری، بی‌قاعدگی|
+antithesis|n|نقطهٔ مقابل، ضد|
+apathy|n|بی‌تفاوتی|
+appease|v|دلجویی کردن، آرام کردن|
+arbitrary|adj|دلبخواهی، خودسرانه|
+arcane|adj|رمزآلود، مرموز|
+ardent|adj|پرشور، مشتاق|
+ascetic|adj|زاهد، ریاضت‌کش|
+assiduous|adj|کوشا، پشتکاردار|
+assuage|v|تسکین دادن|
+astute|adj|زیرک، تیزهوش|
+audacious|adj|جسور، بی‌باک|
+austere|adj|سخت‌گیر؛ ساده و بی‌پیرایه|
+banal|adj|پیش‌پاافتاده، تکراری|
+belie|v|خلافِ چیزی را نشان دادن|
+benevolent|adj|خیرخواه، نیکوکار|
+benign|adj|بی‌خطر، مهربان|
+bolster|v|تقویت کردن|
+bombastic|adj|پرطمطراق|
+brevity|n|ایجاز، کوتاهی|
+cajole|v|با چرب‌زبانی راضی کردن|
+candid|adj|رک، صریح|
+capricious|adj|دمدمی‌مزاج|
+castigate|v|به‌شدت سرزنش کردن|
+catalyst|n|کاتالیزور، عامل تسریع|
+caustic|adj|گزنده، نیش‌دار|
+censure|n|نکوهش رسمی|
+chicanery|n|حقه‌بازی|
+circumvent|v|دور زدن (قانون، مانع)|
+clandestine|adj|مخفیانه|
+coerce|v|مجبور کردن|
+cogent|adj|قانع‌کننده، مستدل|
+commensurate|adj|متناسب|
+complacent|adj|از خود راضی، بی‌خیال|
+conciliatory|adj|آشتی‌جویانه|
+condone|v|(از خطا) چشم‌پوشی کردن|
+conspicuous|adj|آشکار، چشمگیر|
+contrite|adj|پشیمان|
+conundrum|n|معما، مسئلهٔ دشوار|
+convoluted|adj|پیچیده، درهم|
+copious|adj|فراوان|
+corroborate|v|تأیید کردن، تقویت کردن (شواهد)|
+credulous|adj|زودباور|
+culpable|adj|مقصر، سزاوار سرزنش|
+cursory|adj|سرسری|
+dearth|n|کمبود|
+debunk|v|(ادعای نادرست را) افشا کردن|
+decorum|n|نزاکت، آداب|
+deference|n|احترام، تبعیت|
+delineate|v|ترسیم کردن، شرح دادن|
+denigrate|v|تحقیر کردن، بدنام کردن|
+deride|v|مسخره کردن|
+desultory|adj|بی‌برنامه، پراکنده|
+deter|v|بازداشتن، منصرف کردن|
+diatribe|n|حملهٔ تند گفتاری یا نوشتاری|
+dichotomy|n|دوگانگی|
+diffident|adj|کم‌رو، بی‌اعتمادبه‌نفس|
+digress|v|از موضوع منحرف شدن|
+dilatory|adj|کند، تأخیرکننده|
+discern|v|تشخیص دادن|
+disdain|n|تحقیر، اکراه|
+disparage|v|بی‌ارزش جلوه دادن|
+disparate|adj|ناهمگون، متفاوت|
+disseminate|v|منتشر کردن، اشاعه دادن|
+dubious|adj|مشکوک، مردد|
+eclectic|adj|گزینشی، التقاطی|
+efficacy|n|اثربخشی|
+egregious|adj|فاحش، بسیار بد|
+elicit|v|(پاسخ یا واکنشی را) بیرون کشیدن|
+elusive|adj|گریزان، دست‌نیافتنی|
+embellish|v|آراستن، شاخ و برگ دادن|
+emulate|v|الگو گرفتن، رقابت کردن|
+endemic|adj|بومی، شایع در یک منطقه|
+enervate|v|بی‌حال کردن، تضعیف|
+enigma|n|معما|
+ephemeral|adj|زودگذر|
+equanimity|n|آرامش، خونسردی|
+eradicate|v|ریشه‌کن کردن|
+erratic|adj|نامنظم، بی‌ثبات|
+esoteric|adj|مخصوص خواص، رمزی|
+exacerbate|v|تشدید کردن، بدتر کردن|
+exculpate|v|تبرئه کردن|
+exonerate|v|تبرئه کردن|
+exorbitant|adj|گزاف، بیش از حد|
+expedient|adj|مصلحتی، سودمند|
+extol|v|ستودن|
+extraneous|adj|نامربوط، بیرونی|
+fallacious|adj|نادرست، گمراه‌کننده|
+fastidious|adj|وسواسی، سخت‌پسند|
+fervent|adj|پرشور|
+flagrant|adj|آشکار، فاحش|
+foment|v|(به آشوب) دامن زدن|
+fortuitous|adj|تصادفی، اتفاقی|
+frivolous|adj|بیهوده، سبک‌سرانه|
+frugal|adj|صرفه‌جو|
+futile|adj|بیهوده|
+garrulous|adj|پرحرف|
+gregarious|adj|اجتماعی، معاشرتی|
+guile|n|نیرنگ|
+gullible|adj|زودباور|
+hackneyed|adj|کلیشه‌ای، نخ‌نما|
+hamper|v|مانع شدن|
+harbinger|n|منادی، پیش‌درآمد|
+hegemony|n|سلطه، هژمونی|
+heresy|n|بدعت|
+hubris|n|غرور بیش از حد|
+iconoclast|n|سنت‌شکن|
+idiosyncrasy|n|ویژگی خاص فردی|
+impede|v|مانع شدن|
+impervious|adj|نفوذناپذیر، بی‌اعتنا|
+impetuous|adj|عجول، تند|
+implacable|adj|آشتی‌ناپذیر|
+inadvertent|adj|سهوی، ناخواسته|
+incessant|adj|بی‌وقفه|
+incipient|adj|آغازین، نوپا|
+incongruous|adj|ناهمخوان|
+indigenous|adj|بومی|
+indolent|adj|تنبل|
+ineffable|adj|وصف‌ناپذیر|
+inexorable|adj|اجتناب‌ناپذیر، تسلیم‌ناپذیر|
+ingenious|adj|مبتکر، هوشمندانه|
+innocuous|adj|بی‌ضرر|
+insatiable|adj|سیری‌ناپذیر|
+insipid|adj|بی‌مزه، بی‌روح|
+intransigent|adj|سرسخت، سازش‌ناپذیر|
+intrepid|adj|بی‌باک|
+inundate|v|غرق کردن، سیل‌آسا فرستادن|
+irascible|adj|زودخشم|
+jeopardize|v|به خطر انداختن|
+judicious|adj|عاقلانه، سنجیده|
+laconic|adj|کم‌حرف، موجز|
+lament|v|سوگواری کردن، افسوس خوردن|
+laudable|adj|ستودنی|
+lethargic|adj|بی‌حال|
+lucid|adj|روشن، واضح|
+lucrative|adj|پرسود|
+magnanimous|adj|بزرگوار، بخشنده|
+malleable|adj|شکل‌پذیر، انعطاف‌پذیر|
+mercurial|adj|دمدمی، متغیر|
+meticulous|adj|دقیق، وسواسی|
+mitigate|v|تخفیف دادن، کاهش دادن|
+mundane|adj|پیش‌پاافتاده، روزمره|
+myriad|adj|بی‌شمار|
+negligent|adj|سهل‌انگار|
+nonchalant|adj|بی‌خیال، خونسرد|
+notorious|adj|بدنام|
+obdurate|adj|لجوج، سنگدل|
+obsequious|adj|چاپلوس|
+obsolete|adj|منسوخ|
+obstinate|adj|لجباز|
+ominous|adj|شوم|
+onerous|adj|سنگین، طاقت‌فرسا|
+opaque|adj|مات، مبهم|
+ostensible|adj|ظاهری، به‌ظاهر|
+ostentatious|adj|خودنما|
+ostracize|v|طرد کردن|
+palpable|adj|محسوس، ملموس|
+paradigm|n|الگو، پارادایم|
+paradox|n|تناقض‌نما، پارادوکس|
+parsimonious|adj|خسیس|
+partisan|adj|جانبدار، متعصب حزبی|
+pedantic|adj|فضل‌فروش، ریزبین بی‌مورد|
+penchant|n|تمایل، علاقه|
+perfunctory|adj|سرسری، از روی وظیفه|
+pernicious|adj|مخرب، زیان‌بار|
+pervasive|adj|فراگیر|
+philanthropic|adj|بشردوستانه|
+pivotal|adj|محوری، کلیدی|
+placate|v|آرام کردن، دلجویی کردن|
+plethora|n|وفور، زیادی|
+pragmatic|adj|عمل‌گرا|
+precarious|adj|متزلزل، پرمخاطره|
+precocious|adj|زودرس (از نظر رشد ذهنی)|
+preclude|v|منتفی کردن، مانع شدن|
+prodigal|adj|ولخرج|
+prodigious|adj|شگفت‌انگیز، عظیم|
+proliferate|v|تکثیر شدن، به‌سرعت گسترش یافتن|
+prolific|adj|پرکار، پربار|
+propensity|n|تمایل، گرایش|
+prudent|adj|محتاط، دوراندیش|
+quell|v|سرکوب کردن، فرونشاندن|
+quintessential|adj|نمونهٔ کامل|
+rampant|adj|افسارگسیخته، شایع|
+rebuke|v|سرزنش کردن|
+recalcitrant|adj|سرکش، نافرمان|
+reconcile|v|آشتی دادن، سازگار کردن|
+redundant|adj|زائد، اضافی|
+refute|v|(با دلیل) رد کردن|
+relinquish|v|واگذار کردن، دست کشیدن از|
+replete|adj|سرشار، پر|
+reprehensible|adj|نکوهیدنی|
+resilient|adj|تاب‌آور|
+reticent|adj|کم‌حرف، تودار|
+rhetoric|n|سخنوری، لفاظی|
+salient|adj|برجسته، چشمگیر|
+sanction|n|تحریم، مجازات؛ تأیید رسمی|
+sanguine|adj|خوش‌بین|
+scrupulous|adj|دقیق، باوجدان|
+serendipity|n|بخت خوش، کشف تصادفی|
+sporadic|adj|پراکنده، گاه‌به‌گاه|
+spurious|adj|جعلی، ساختگی|
+stagnant|adj|راکد|
+stringent|adj|سخت‌گیرانه|
+substantiate|v|اثبات کردن، مستند کردن|
+succinct|adj|موجز، مختصر|
+superfluous|adj|زائد|
+surreptitious|adj|پنهانی|
+sycophant|n|چاپلوس|
+tacit|adj|ضمنی، ناگفته|
+tenacious|adj|سرسخت، مصمم|
+tentative|adj|آزمایشی، موقت|
+torpid|adj|بی‌حال، کرخت|
+tractable|adj|رام، سربه‌راه|
+transient|adj|گذرا|
+trepidation|n|دلهره|
+ubiquitous|adj|همه‌جا حاضر|
+undermine|v|تضعیف کردن|
+unequivocal|adj|صریح، بی‌ابهام|
+unprecedented|adj|بی‌سابقه|
+vacillate|v|مردد بودن|
+venerate|v|تکریم کردن|
+veracity|n|صحت، راستی|
+verbose|adj|پرگو|
+vex|v|آزردن|
+vigilant|adj|هوشیار، مراقب|
+vociferous|adj|پرسروصدا|
+volatile|adj|ناپایدار، بی‌ثبات|
+wane|v|کاهش یافتن، رو به افول رفتن|
+wary|adj|محتاط، بدگمان|
+whimsical|adj|هوس‌باز، عجیب و بامزه|
+zealous|adj|پرشور، متعصب|
+#g
+abundant|adj|فراوان|
+accurate|adj|دقیق، صحیح|
+acquire|v|به دست آوردن|
+adequate|adj|کافی|
+adjacent|adj|مجاور|
+advocate|v|حمایت کردن، طرفداری|
+allocate|v|تخصیص دادن|
+ambiguous|adj|مبهم، دوپهلو|
+anticipate|v|پیش‌بینی کردن، انتظار داشتن|
+apparent|adj|آشکار؛ ظاهری|
+assess|v|ارزیابی کردن|
+assume|v|فرض کردن؛ بر عهده گرفتن|
+attain|v|دست یافتن|
+attribute|v|نسبت دادن|
+bias|n|سوگیری|
+coherent|adj|منسجم|
+coincide|v|هم‌زمان شدن|
+compatible|adj|سازگار|
+compensate|v|جبران کردن|
+comprehensive|adj|جامع|
+concede|v|(با اکراه) پذیرفتن، اعتراف کردن|
+conceive|v|تصور کردن، درک کردن|
+confine|v|محدود کردن|
+consent|n|رضایت|
+considerable|adj|قابل توجه|
+constrain|v|محدود کردن، مقید کردن|
+contemporary|adj|معاصر|
+controversy|n|مناقشه، بحث‌برانگیزی|
+conventional|adj|متعارف، سنتی|
+crucial|adj|حیاتی، بسیار مهم|
+deduce|v|استنتاج کردن|
+deviate|v|منحرف شدن|
+diminish|v|کاهش یافتن|
+discrete|adj|مجزا، گسسته|
+distort|v|تحریف کردن|
+diverse|adj|متنوع|
+eliminate|v|حذف کردن|
+empirical|adj|تجربی|
+enhance|v|افزایش دادن، بهبود دادن|
+explicit|adj|صریح|
+exploit|v|بهره‌برداری کردن؛ استثمار|
+facilitate|v|تسهیل کردن|
+feasible|adj|امکان‌پذیر|
+fluctuate|v|نوسان داشتن|
+fundamental|adj|بنیادی، اساسی|
+hypothesis|n|فرضیه|
+implement|v|اجرا کردن|
+implicit|adj|ضمنی|
+imply|v|دلالت داشتن، تلویحاً گفتن|
+incorporate|v|گنجاندن، ادغام کردن|
+inevitable|adj|اجتناب‌ناپذیر|
+infer|v|استنباط کردن|
+inherent|adj|ذاتی|
+initiate|v|آغاز کردن|
+integrity|n|درستکاری؛ یکپارچگی|
+intervene|v|مداخله کردن|
+intrinsic|adj|ذاتی، درونی|
+manipulate|v|دستکاری کردن|
+marginal|adj|حاشیه‌ای، جزئی|
+mediate|v|میانجی‌گری کردن|
+notion|n|مفهوم، تصور|
+novel|adj|نو، بدیع|
+obscure|adj|مبهم؛ گمنام|
+obtain|v|به دست آوردن|
+offset|v|جبران کردن، خنثی کردن|
+persist|v|پافشاری کردن، ادامه یافتن|
+perspective|n|دیدگاه|
+plausible|adj|محتمل، پذیرفتنی|
+precede|v|مقدم بودن بر|
+predominant|adj|غالب|
+preliminary|adj|مقدماتی|
+presume|v|فرض کردن|
+prior|adj|قبلی|
+prohibit|v|ممنوع کردن|
+prospect|n|چشم‌انداز، احتمال|
+provoke|v|برانگیختن، تحریک کردن|
+rational|adj|عقلانی|
+reinforce|v|تقویت کردن|
+reluctant|adj|بی‌میل|
+retain|v|حفظ کردن، نگه داشتن|
+scope|n|دامنه، گستره|
+simulate|v|شبیه‌سازی کردن|
+subordinate|adj|زیردست، فرعی|
+subsequent|adj|بعدی|
+substitute|v|جایگزین کردن|
+sustain|v|حفظ کردن، تحمل کردن|
+terminate|v|خاتمه دادن|
+trivial|adj|جزئی، پیش‌پاافتاده|
+undergo|v|متحمل شدن، پشت سر گذاشتن|
+undertake|v|بر عهده گرفتن|
+valid|adj|معتبر|
+viable|adj|عملی، ماندگار|
+widespread|adj|گسترده|
+</script>
+<script>
+const TAGS = {e:'آزمون', a:'پیشرفته', g:'عمومی'};
+const POS = {n:'n.', v:'v.', adj:'adj.', adv:'adv.'};
+const fa = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const W = [], seen = new Set();
+let tag = 'e';
+for (const line of document.getElementById('raw').textContent.trim().split('\n')) {
+  if (line.startsWith('#')) { tag = line.slice(1).trim(); continue; }
+  const [w, p, m, n = ''] = line.split('|');
+  if (!w || seen.has(w)) continue; // ponytail: first section wins on duplicates (exam > advanced > general)
+  seen.add(w);
+  W.push({w, p, m, n, t: tag});
+}
+const KEY = 'phd-vocab-known';
+let store = null; try { store = window.localStorage; } catch (e) {} // some viewers block storage: then ticks just aren't saved
+const known = new Set(JSON.parse(store?.getItem(KEY) || '[]'));
+const save = () => store?.setItem(KEY, JSON.stringify([...known]));
+
+const list = document.getElementById('list');
+list.innerHTML = W.map((x, i) =>
+  `<div class="w" data-i="${i}"><input type="checkbox" title="بلدم">` +
+  `<div class="en">${x.w}<small>${POS[x.p] || x.p}</small></div>` +
+  `<div class="fa"><span class="tg ${x.t}">${TAGS[x.t]}</span>${x.m}</div>` +
+  (x.n ? `<div class="nt">${x.n.replace(/([A-Za-z][A-Za-z' -]*[A-Za-z])/g, '<span>$1</span>')}</div>` : '') + `</div>`).join('');
+const cards = [...list.children];
+
+let filter = 'all', q = '';
+function render() {
+  let shown = 0;
+  cards.forEach((c, i) => {
+    const x = W[i], k = known.has(x.w);
+    c.classList.toggle('known', k);
+    c.querySelector('input').checked = k;
+    const ok = (filter === 'all' || filter === x.t || (filter === 'u' && !k)) &&
+               (!q || x.w.includes(q) || x.m.includes(q));
+    c.hidden = !ok; if (ok) shown++;
+  });
+  document.getElementById('stat').textContent =
+    `${fa(shown)} لغت · بلدم ${fa(known.size)} از ${fa(W.length)}`;
+}
+document.querySelectorAll('.bar [data-f]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.bar [data-f]').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); filter = b.dataset.f; render();
+});
+document.getElementById('s').oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
+document.getElementById('hide').onchange = e => list.classList.toggle('hide', e.target.checked);
+list.addEventListener('click', e => {
+  const c = e.target.closest('.w'); if (!c) return;
+  const x = W[c.dataset.i];
+  if (e.target.matches('input')) { e.target.checked ? known.add(x.w) : known.delete(x.w); save(); render(); }
+  else c.classList.toggle('show');
+});
+
+// quiz: English word → pick Persian meaning, drawn from the current filter
+const quiz = document.getElementById('quiz');
+let qr = 0, qt = 0;
+function pool() { return W.filter((x, i) => !cards[i].hidden); }
+function ask() {
+  const P = pool();
+  if (P.length < 4) { document.getElementById('qw').textContent = '—'; document.getElementById('qop').innerHTML = '<p>حداقل ۴ لغت در فیلتر لازم است.</p>'; return; }
+  const ans = P[Math.random() * P.length | 0];
+  const opts = [ans];
+  while (opts.length < 4) { const o = W[Math.random() * W.length | 0]; if (!opts.includes(o) && o.m !== ans.m) opts.push(o); }
+  opts.sort(() => Math.random() - .5);
+  document.getElementById('qw').textContent = ans.w;
+  const box = document.getElementById('qop');
+  box.innerHTML = opts.map(o => `<button>${o.m}</button>`).join('');
+  [...box.children].forEach((b, i) => b.onclick = () => {
+    if (box.dataset.done) return; box.dataset.done = 1; qt++;
+    if (opts[i] === ans) qr++; else b.classList.add('bad');
+    box.children[opts.indexOf(ans)].classList.add('ok');
+    document.getElementById('qinfo').textContent = `امتیاز: ${fa(qr)} از ${fa(qt)}`;
+  });
+  delete box.dataset.done;
+}
+document.getElementById('qbtn').onclick = e => {
+  const on = quiz.style.display !== 'block';
+  quiz.style.display = on ? 'block' : 'none';
+  e.target.classList.toggle('on', on);
+  if (on) { qr = qt = 0; document.getElementById('qinfo').textContent = 'معنی درست را انتخاب کن (از لغت‌های فیلتر فعلی)'; ask(); }
+};
+document.getElementById('qnext').onclick = ask;
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+// PWA registration + username-only "login".
+// ponytail: client-side name in localStorage, personalization only, not security.
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+
+(() => {
+  const KEY = 'phd-user';
+  const css = `
+#phd-login{position:fixed;inset:0;z-index:9999;background:rgba(251,250,247,.97);display:flex;align-items:center;justify-content:center;font-family:inherit}
+#phd-login form{background:#fff;border:1px solid #e4e2dc;border-radius:14px;padding:24px;width:min(340px,90vw);display:grid;gap:12px;text-align:center}
+#phd-login input,#phd-login button{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid #e4e2dc}
+#phd-login button{background:#1f2328;color:#fff;border:0;cursor:pointer}
+#phd-user{position:fixed;bottom:12px;inset-inline-start:12px;z-index:9998;background:#fff;border:1px solid #e4e2dc;border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer}`;
+  document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
+
+  function badge(name) {
+    const b = document.createElement('button');
+    b.id = 'phd-user';
+    b.title = 'خروج';
+    b.textContent = `👤 ${name}`;
+    b.onclick = () => { if (confirm('خروج از حساب؟')) { localStorage.removeItem(KEY); location.reload(); } };
+    document.body.append(b);
+  }
+
+  function login() {
+    const d = document.createElement('div');
+    d.id = 'phd-login';
+    d.innerHTML = `<form><b>ورود</b><label for="phd-name">نام کاربری</label>
+      <input id="phd-name" required minlength="2" maxlength="30" autocomplete="username" autofocus>
+      <button>ورود</button></form>`;
+    d.querySelector('form').onsubmit = e => {
+      e.preventDefault();
+      const name = d.querySelector('input').value.trim();
+      if (!name) return;
+      localStorage.setItem(KEY, name);
+      d.remove();
+      badge(name);
+    };
+    document.body.append(d);
+  }
+
+  const go = () => { const n = localStorage.getItem(KEY); n ? badge(n) : login(); };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
+})();
