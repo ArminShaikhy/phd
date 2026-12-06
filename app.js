@@ -4,6 +4,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 
 (() => {
   const KEY = 'phd-user';
+  const USERS = ['mj', 'armin']; // ponytail: public allowlist, visible in source; not security.
   const css = `
 #phd-login{position:fixed;inset:0;z-index:9999;background:rgba(251,250,247,.97);display:flex;align-items:center;justify-content:center;font-family:inherit}
 #phd-login form{background:#fff;border:1px solid #e4e2dc;border-radius:14px;padding:24px;width:min(340px,90vw);display:grid;gap:12px;text-align:center}
@@ -26,11 +27,12 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
     d.id = 'phd-login';
     d.innerHTML = `<form><b>ورود</b><label for="phd-name">نام کاربری</label>
       <input id="phd-name" required minlength="2" maxlength="30" autocomplete="username" autofocus>
+      <small id="phd-err" style="color:#c4302b" hidden>نام کاربری نامعتبر است</small>
       <button>ورود</button></form>`;
     d.querySelector('form').onsubmit = e => {
       e.preventDefault();
       const name = d.querySelector('input').value.trim();
-      if (!name) return;
+      if (!USERS.includes(name.toLowerCase())) { d.querySelector('#phd-err').hidden = false; return; }
       localStorage.setItem(KEY, name);
       d.remove();
       badge(name);
@@ -38,6 +40,6 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
     document.body.append(d);
   }
 
-  const go = () => { const n = localStorage.getItem(KEY); n ? badge(n) : login(); };
+  const go = () => { const n = localStorage.getItem(KEY); n && USERS.includes(n.toLowerCase()) ? badge(n) : login(); };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
 })();

@@ -1,5 +1,5 @@
 // ponytail: stale-while-revalidate for everything; bump V only to purge old files.
-const V = 'phd-v1';
+const V = 'phd-v2';
 const FILES = [
   './', 'index.html', 'jozve-amar.html', 'jozve-eslami.html', 'jozve-mabani.html',
   'jozve-mis-km.html', 'jozve-zaban.html', 'loghat-zaban.html',
