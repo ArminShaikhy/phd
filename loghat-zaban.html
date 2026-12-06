@@ -553,9 +553,10 @@ for (const line of document.getElementById('raw').textContent.trim().split('\n')
   seen.add(w);
   W.push({w, p, m, n, t: tag});
 }
-const KEY = 'phd-vocab-known';
+const OLD_KEY = 'phd-vocab-known';
 let store = null; try { store = window.localStorage; } catch (e) {} // some viewers block storage: then ticks just aren't saved
-const known = new Set(JSON.parse(store?.getItem(KEY) || '[]'));
+const KEY = OLD_KEY + ':' + (store?.getItem('phd-user') || '').toLowerCase();
+const known = new Set(JSON.parse(store?.getItem(KEY) || store?.getItem(OLD_KEY) || '[]'));
 const save = () => store?.setItem(KEY, JSON.stringify([...known]));
 
 const list = document.getElementById('list');

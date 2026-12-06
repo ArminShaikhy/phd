@@ -1,6 +1,19 @@
 // PWA registration + username-only "login".
 // ponytail: client-side name in localStorage, personalization only, not security.
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+  // New deploy → new sw.js → takes over; offer a reload so the fresh files show now.
+  const hadSW = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadSW || document.getElementById('phd-update')) return;
+    const b = document.createElement('button');
+    b.id = 'phd-update';
+    b.textContent = 'نسخهٔ جدید آماده است — بارگذاری مجدد';
+    b.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:10000;background:#1f2328;color:#fff;border:0;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer';
+    b.onclick = () => location.reload();
+    document.body.append(b);
+  });
+}
 
 (() => {
   const KEY = 'phd-user';
@@ -34,8 +47,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
       const name = d.querySelector('input').value.trim();
       if (!USERS.includes(name.toLowerCase())) { d.querySelector('#phd-err').hidden = false; return; }
       localStorage.setItem(KEY, name);
-      d.remove();
-      badge(name);
+      location.reload(); // pages load progress per user at startup
     };
     document.body.append(d);
   }
