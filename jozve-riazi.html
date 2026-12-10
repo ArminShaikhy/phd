@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f2328"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-512.png"><script src="app.js" defer></script>
+<title>ریاضیات مقدماتی — پیش‌نیاز جزوه آمار</title>
+<style>
+@font-face{font-family:Dana;src:url("DanaVF.woff") format("woff");font-weight:100 900;font-display:swap}
+  :root{--bg:#fbfaf7;--card:#fff;--ink:#1f2328;--mute:#667085;--line:#e4e2dc;--acc:#1d5fa8;--accbg:#eef4fb;--ok:#1a7f37;--okbg:#e9f6ec;--bad:#c4302b;--badbg:#fdecea;--warn:#9a6700;--warnbg:#fff6dd}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Dana,Vazirmatn,"Vazir",Tahoma,"Segoe UI",sans-serif;line-height:1.95;font-size:16.5px}
+  .wrap{max-width:860px;margin:0 auto;padding:24px 18px 80px}
+  header h1{font-size:1.7rem;margin:0 0 4px}
+  header p{color:var(--mute);margin:0}
+  nav{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:20px 0}
+  nav ol{margin:0;padding-right:20px;columns:2}
+  nav a{color:var(--acc);text-decoration:none}
+  h2{font-size:1.35rem;margin:48px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--acc)}
+  h3{font-size:1.08rem;margin:26px 0 6px;color:var(--acc)}
+  .tag{display:inline-block;font-size:.78rem;background:var(--accbg);color:var(--acc);border-radius:20px;padding:1px 10px;margin-inline-start:6px;vertical-align:middle;font-weight:normal}
+  .f{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;font-size:1.05em;white-space:nowrap}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}
+  .formula{background:var(--accbg);border-color:#cfe0f3}
+  .formula .f{display:block;text-align:center;margin:6px 0;font-size:1.12em;white-space:normal}
+  .tip{background:var(--warnbg);border-color:#f0dca0}
+  .tip b:first-child{color:var(--warn)}
+  .concept{background:var(--okbg);border-color:#bfe3c8}
+  .concept b:first-child{color:var(--ok)}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 2px}
+  .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+  table{border-collapse:collapse;margin:8px 0}
+  td,th{border:1px solid var(--line);padding:3px 10px;text-align:center}
+  th{background:#f3f2ee}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .q .src{font-size:.8rem;color:var(--mute);margin-bottom:4px}
+  .q .src b{color:var(--ink)}
+  .opts{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+  .opts li{border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;transition:background .15s}
+  .opts li:hover{background:#f5f4f0}
+  .opts li::before{content:attr(data-n) ") ";color:var(--mute)}
+  .opts li.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:bold}
+  .opts li.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+  .q.done .opts li{cursor:default}
+  details.sol{margin-top:6px}
+  details.sol summary{cursor:pointer;color:var(--acc);font-size:.92rem}
+  details.sol>div{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+  .note{font-size:.88rem;color:var(--warn);background:var(--warnbg);border-radius:6px;padding:4px 10px;margin-top:6px}
+  #score{position:fixed;bottom:14px;left:14px;background:var(--ink);color:#fff;border-radius:22px;padding:6px 16px;font-size:.9rem;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  #score button{background:none;border:1px solid #fff6;color:#fff;border-radius:12px;margin-inline-start:8px;cursor:pointer;font:inherit;font-size:.8rem;padding:0 8px}
+  @media (max-width:600px){.opts{grid-template-columns:1fr}nav ol{columns:1}}
+  @media print{#score{display:none}details.sol{display:block}details.sol>div{display:block}.opts li{cursor:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>ریاضیات مقدماتی — پیش‌نیاز جزوه آمار</h1>
+  <p>فقط همون ریاضی‌ای که برای حل تست‌های آمار لازمه · ۹ مبحث کوتاه + تمرین</p>
+</header>
+
+<div class="box tip"><b>چطور استفاده کنی:</b> این جزوه سؤال مستقیم در کنکور نداره. هدفش اینه که وقتی <a href="jozve-amar.html">جزوه آمار</a> رو می‌خونی، جایی گیر نکنی. هر مبحث یک کادر سبز «به زبان ساده»، فرمول‌ها و چند تمرین کوتاه داره. تمرین‌ها رو خودم طراحی کردم (سؤال کنکور نیستن). زیر هر مبحث نوشته کجای آمار به کار میاد. اگه یک مبحث رو بلدی، فقط تمرینش رو بزن و برو بعدی.</div>
+
+<nav>
+  <b>فهرست</b>
+  <ol>
+    <li><a href="#r1">کسر، درصد و اعشار</a></li>
+    <li><a href="#r2">توان، ریشه و عدد e</a></li>
+    <li><a href="#r3">نماد سیگما (Σ)</a></li>
+    <li><a href="#r4">معادله و نامعادله</a></li>
+    <li><a href="#r5">خط راست: شیب و عرض از مبدأ</a></li>
+    <li><a href="#r6">مجموعه‌ها</a></li>
+    <li><a href="#r7">شمارش: فاکتوریل و ترکیب</a></li>
+    <li><a href="#r8">حد و بی‌نهایت</a></li>
+    <li><a href="#r9">نمادها و خواندن فرمول</a></li>
+    <li><a href="#sum">برگه خلاصه</a></li>
+  </ol>
+</nav>
+
+<!-- ================= 1 ================= -->
+<h2 id="r1">۱. کسر، درصد و اعشار <span class="tag">همه مبحث‌های آمار</span></h2>
+<div class="box concept"><b>به زبان ساده:</b> کسر، درصد و اعشار سه شکل نوشتن یک چیزن: «سهمی از کل». ۲۵٪ یعنی ۲۵ از ۱۰۰، یعنی <span class="f">1/4</span>، یعنی <span class="f">0.25</span>. در آمار احتمال‌ها تقریباً همیشه اعشاری نوشته می‌شن، پس اولین کار در هر تست اینه که درصدها رو به اعشار تبدیل کنی (تقسیم بر ۱۰۰).<br>
+«درصدِ درصد» یعنی ضرب: ۳۰٪ از ۴۵٪ کل برابره با <span class="f">0.3 × 0.45 = 0.135</span>، یعنی ۱۳٫۵٪ کل. این همون منطق <span class="f">P(A∩B) = P(B)·P(A|B)</span> در احتمال شرطیه.</div>
+<div class="box formula">
+  <span class="f">a/b ÷ c/d = a/b × d/c &nbsp;&nbsp;|&nbsp;&nbsp; 1 ÷ 0.25 = 4 &nbsp;&nbsp;|&nbsp;&nbsp; 1 ÷ 0.16 = 6.25</span>
+  <span class="f">a/b + c/d = (ad + bc)/bd</span>
+</div>
+<div class="box tip"><b>ترفند سرعت:</b> تقسیم بر اعشار سخته. صورت و مخرج رو در ۱۰ یا ۱۰۰ ضرب کن: <span class="f">0.3/0.06 = 30/6 = 5</span>. چند کسر پرکاربرد رو حفظ باش: <span class="f">1/8 = 0.125</span>، <span class="f">1/5 = 0.2</span>، <span class="f">1/4 = 0.25</span>، <span class="f">1/3 ≈ 0.33</span>.<br>
+<b>کجای آمار:</b> <a href="jozve-amar.html#t1">میانگین همساز</a> و <a href="jozve-amar.html#t2">احتمال شرطی</a>.</div>
+
+<div class="q" data-a="1">
+  <div class="src"><b>تمرین ۱</b></div>
+  <p>۴۵٪ مشتریان صبح میان و ۳۰٪ مشتریان صبح ناراضی‌ان. چند درصد <u>کل</u> مشتریان، مشتری صبح و ناراضی هستن؟</p>
+  <ol class="opts"><li data-n="۱">۱۳٫۵</li><li data-n="۲">۱۵</li><li data-n="۳">۷۵</li><li data-n="۴">۶۶٫۷</li></ol>
+  <details class="sol"><summary>حل</summary><div><span class="f">0.45 × 0.30 = 0.135</span>، یعنی ۱۳٫۵٪. جواب <b>گزینه ۱</b>. «۳۰٪ مشتریان صبح» سهمی از مشتری‌های صبحه، نه از کل.</div></details>
+</div>
+
+<div class="q" data-a="3">
+  <div class="src"><b>تمرین ۲</b></div>
+  <p>حاصل <span class="f">1 ÷ (0.05 + 0.05 + 0.06)</span> چقدره؟</p>
+  <ol class="opts"><li data-n="۱">۰٫۱۶</li><li data-n="۲">۱٫۶</li><li data-n="۳">۶٫۲۵</li><li data-n="۴">۶۲٫۵</li></ol>
+  <details class="sol"><summary>حل</summary><div>مخرج <span class="f">0.16</span> است. <span class="f">1/0.16 = 100/16 = 6.25</span>. جواب <b>گزینه ۳</b>. (این همون محاسبه سؤال سرعت میانگین همساز در کنکور ۱۴۰۳ است.)</div></details>
+</div>
+
+<!-- ================= 2 ================= -->
+<h2 id="r2">۲. توان، ریشه و عدد e <span class="tag">پواسون، فاصله اطمینان، همبستگی</span></h2>
+<div class="box concept"><b>به زبان ساده:</b> توان یعنی ضرب تکراری: <span class="f">2³ = 2×2×2 = 8</span>. ریشه برعکس توانه: <span class="f">√9 = 3</span> چون <span class="f">3² = 9</span>. توان کسری هم یعنی ریشه: <span class="f">x<sup>1/2</sup> = √x</span> و <span class="f">x<sup>1/3</sup></span> یعنی ریشه سوم. توان منفی یعنی «یک تقسیم بر»: <span class="f">2<sup>−3</sup> = 1/8</span>.<br>
+عدد <b>e</b> (حدود ۲٫۷۲) یک عدد ثابت مثل π است که در رشد و کاهش پیوسته ظاهر می‌شه. در آمار فقط در فرمول <a href="jozve-amar.html#t4">پواسون</a> میاد و معمولاً لازم نیست مقدارش رو حساب کنی، چون گزینه‌ها خودشون به شکل <span class="f">e<sup>−4</sup></span> نوشته شدن. فقط باید قانون‌های توان رو بلد باشی.</div>
+<div class="box formula">
+  <span class="f">aᵐ · aⁿ = aᵐ⁺ⁿ &nbsp;&nbsp;|&nbsp;&nbsp; aᵐ / aⁿ = aᵐ⁻ⁿ &nbsp;&nbsp;|&nbsp;&nbsp; (aᵐ)ⁿ = aᵐⁿ &nbsp;&nbsp;|&nbsp;&nbsp; a⁰ = 1</span>
+  <span class="f">a<sup>−n</sup> = 1/aⁿ &nbsp;&nbsp;|&nbsp;&nbsp; √(ab) = √a·√b &nbsp;&nbsp;|&nbsp;&nbsp; √(a/b) = √a/√b</span>
+</div>
+<div class="box tip"><b>ریشه‌های پرکاربرد:</b> <span class="f">√0.36 = 0.6</span>، <span class="f">√0.64 = 0.8</span>، <span class="f">√0.81 = 0.9</span>، <span class="f">√16 = 4</span>، <span class="f">√25 = 5</span>. برای ریشه اعشار، اول به کسر تبدیل کن: <span class="f">√0.36 = √36/√100 = 6/10</span>.<br>
+<b>دام:</b> <span class="f">√(a + b) ≠ √a + √b</span>. مثلاً <span class="f">√(9+16) = 5</span>، نه ۷.<br>
+<b>کجای آمار:</b> <a href="jozve-amar.html#t4">پواسون</a>، <a href="jozve-amar.html#t6">فاصله اطمینان</a> (σ/√n)، <a href="jozve-amar.html#t8">آزمون همبستگی</a> (√(1−r²)).</div>
+
+<div class="q" data-a="2">
+  <div class="src"><b>تمرین ۱</b></div>
+  <p>حاصل <span class="f">e<sup>−3</sup> · e<sup>5</sup> / e<sup>2</sup></span> چیه؟</p>
+  <ol class="opts"><li data-n="۱"><span class="f">e²</span></li><li data-n="۲">۱</li><li data-n="۳"><span class="f">e<sup>−10</sup></span></li><li data-n="۴">صفر</li></ol>
+  <details class="sol"><summary>حل</summary><div>توان‌ها جمع و تفریق می‌شن: <span class="f">−3 + 5 − 2 = 0</span>، پس <span class="f">e⁰ = 1</span>. جواب <b>گزینه ۲</b>.</div></details>
+</div>
+
+<div class="q" data-a="3">
+  <div class="src"><b>تمرین ۲</b></div>
+  <p>حاصل <span class="f">√(1 − 0.64)</span> چقدره؟</p>
+  <ol class="opts"><li data-n="۱">۰٫۳۶</li><li data-n="۲">۰٫۸</li><li data-n="۳">۰٫۶</li><li data-n="۴">۰٫۰۶</li></ol>
+  <details class="sol"><summary>حل</summary><div><span class="f">1 − 0.64 = 0.36</span> و <span class="f">√0.36 = 0.6</span>. جواب <b>گزینه ۳</b>. این دقیقاً مخرج آزمون همبستگی با <span class="f">r = 0.8</span> است.</div></details>
+</div>
+
+<!-- ================= 3 ================= -->
+<h2 id="r3">۳. نماد سیگما (Σ) <span class="tag">آمار توصیفی، رگرسیون، t زوجی</span></h2>
+<div class="box concept"><b>به زبان ساده:</b> <span class="f">Σ</span> (سیگمای بزرگ) یعنی «همه رو جمع کن». <span class="f">Σx</span> یعنی همه xها رو با هم جمع کن. <span class="f">Σx²</span> یعنی <u>اول</u> هر x رو به توان ۲ برسون، <u>بعد</u> جمع کن. ولی <span class="f">(Σx)²</span> یعنی اول جمع کن و بعد حاصل رو به توان ۲ برسون. این دو تا تقریباً هیچ‌وقت برابر نیستن.<br>
+گاهی زیر و بالای Σ عدد می‌نویسن: <span class="f">Σ<sub>i=1</sub><sup>n</sup> xᵢ</span> یعنی از x اول تا x-امِ n-ام جمع بزن. <span class="f">Σxy</span> یعنی هر x رو در y جفتش ضرب کن و حاصل‌ها رو جمع بزن.</div>
+<div class="box formula">
+  <span class="f">Σ(x + y) = Σx + Σy &nbsp;&nbsp;|&nbsp;&nbsp; Σ(c·x) = c·Σx &nbsp;&nbsp;|&nbsp;&nbsp; Σc = n·c</span>
+  <span class="f">x̄ = Σx / n &nbsp;⟹&nbsp; Σx = n·x̄</span>
+  <span class="f">Σ(x − x̄)² = Σx² − n·x̄²</span>
+</div>
+<p>فرمول آخر خیلی مهمه: «مجموع مربع فاصله‌ها از میانگین» (پایه واریانس، Sxx و Syy) رو بدون محاسبه تک‌تک فاصله‌ها می‌ده.</p>
+<div class="box tip"><b>دام:</b> <span class="f">Σ(x + 2)</span> برای n داده برابره با <span class="f">Σx + 2n</span>، نه <span class="f">Σx + 2</span>. چون عدد ۲ به <u>هر</u> داده اضافه می‌شه.<br>
+<b>کجای آمار:</b> <a href="jozve-amar.html#t5">واریانس جامعه</a>، <a href="jozve-amar.html#t7">t زوجی</a> (Σd²)، <a href="jozve-amar.html#t9">رگرسیون</a> (Sxx، Sxy).</div>
+
+<div class="q" data-a="2">
+  <div class="src"><b>تمرین ۱</b></div>
+  <p>برای داده‌های <span class="f">x = 1, 2, 3, 4</span>، مقدار <span class="f">Σx² − n·x̄²</span> چقدره؟</p>
+  <ol class="opts"><li data-n="۱">۲۰</li><li data-n="۲">۵</li><li data-n="۳">۲۵</li><li data-n="۴">۳۰</li></ol>
+  <details class="sol"><summary>حل</summary><div><span class="f">Σx² = 1 + 4 + 9 + 16 = 30</span> · <span class="f">x̄ = 10/4 = 2.5</span> · <span class="f">30 − 4 × 6.25 = 5</span>. جواب <b>گزینه ۲</b>.<br>چک: فاصله‌ها از ۲٫۵ برابر ۱٫۵، ۰٫۵، ۰٫۵، ۱٫۵ هستن و مجموع مربعشون <span class="f">2.25 + 0.25 + 0.25 + 2.25 = 5</span> ✓</div></details>
+</div>
+
+<div class="q" data-a="4">
+  <div class="src"><b>تمرین ۲</b></div>
+  <p>اگه برای ۵ داده <span class="f">Σx = 7</span> باشه، <span class="f">Σ(x + 2)</span> چقدره؟</p>
+  <ol class="opts"><li data-n="۱">۹</li><li data-n="۲">۱۴</li><li data-n="۳">۳۵</li><li data-n="۴">۱۷</li></ol>
+  <details class="sol"><summary>حل</summary><div><span class="f">Σx + 5×2 = 7 + 10 = 17</span>. جواب <b>گزینه ۴</b>. گزینه ۹ دام کسیه که ۲ رو فقط یک بار اضافه کنه.</div></details>
+</div>
+
+<!-- ================= 4 ================= -->
+<h2 id="r4">۴. معادله و نامعادله <span class="tag">تقریباً همه تست‌ها</span></h2>
+<div class="box concept"><b>به زبان ساده:</b> معادله مثل ترازوی متعادله: هر کاری با یک طرف کنی، باید با طرف دیگه هم بکنی تا تعادل به هم نخوره. هدف اینه که مجهول (مثلاً x یا p) تنها بمونه. بیشتر تست‌های آمار در آخر به یک معادله ساده خطی می‌رسن، مثل <span class="f">0.4 + 0.1p = 0.46</span>.<br>
+نامعادله همون معادله‌ست با علامت <span class="f">≤</span> یا <span class="f">≥</span>. فقط یک قانون اضافه داره: اگه دو طرف رو در عدد <u>منفی</u> ضرب یا بر اون تقسیم کنی، جهت علامت برعکس می‌شه. نامعادله دوطرفه مثل <span class="f">0 ≤ F(x) ≤ 1</span> رو هم مثل یک نامعادله حل کن و هر کاری رو با هر سه بخش بکن.</div>
+<div class="box formula">
+  <span class="f">ax + b = c &nbsp;⟹&nbsp; x = (c − b)/a</span>
+  <span class="f">−2x ≤ 6 &nbsp;⟹&nbsp; x ≥ −3 &nbsp;&nbsp;(جهت برعکس شد)</span>
+  <span class="f">ax² + bx + c = 0 &nbsp;⟹&nbsp; x = (−b ± √(b² − 4ac)) / 2a</span>
+</div>
+<div class="box tip"><b>ترفند تستی:</b> برای معادله درجه دوم مثل <span class="f">p(1−p) = 0.21</span> معمولاً لازم نیست فرمول رو بزنی. گزینه‌ها رو جایگذاری کن و ببین کدوم جواب می‌ده. یادت باشه <span class="f">p(1−p)</span> برای p و <span class="f">1−p</span> یک جواب می‌ده (مثلاً ۰٫۳ و ۰٫۷).<br>
+<b>دو معادله دو مجهول:</b> یکی رو از اون یکی کم کن تا یک مجهول حذف بشه (مثل سؤال میانه کنکور ۱۴۰۴).<br>
+<b>کجای آمار:</b> <a href="jozve-amar.html#t2">احتمال کل</a>، <a href="jozve-amar.html#t3">تابع توزیع</a>، <a href="jozve-amar.html#t6">حجم نمونه</a>.</div>
+
+<div class="q" data-a="1">
+  <div class="src"><b>تمرین ۱</b></div>
+  <p>از معادله <span class="f">0.05 + 0.05 + 0.3/v = 0.16</span>، مقدار v چقدره؟</p>
+  <ol class="opts"><li data-n="۱">۵</li><li data-n="۲">۰٫۲</li><li data-n="۳">۱۸</li><li data-n="۴">۰٫۶</li></ol>
+  <details class="sol"><summary>حل</summary><div><span class="f">0.3/v = 0.16 − 0.10 = 0.06 ⟹ v = 0.3/0.06 = 5</span>. جواب <b>گزینه ۱</b>.</div></details>
+</div>
+
+<div class="q" data-a="2">
+  <div class="src"><b>تمرین ۲</b></div>
+  <p>جواب‌های معادله <span class="f">p(1 − p) = 0.21</span> کدومه؟</p>
+  <ol class="opts"><li data-n="۱">فقط ۰٫۳</li><li data-n="۲">۰٫۳ یا ۰٫۷</li><li data-n="۳">۰٫۲۱</li><li data-n="۴">۰٫۷۹</li></ol>
+  <details class="sol"><summary>حل</summary><div><span class="f">0.3 × 0.7 = 0.21</span> و <span class="f">0.7 × 0.3 = 0.21</span>. جواب <b>گزینه ۲</b>.</div></details>
+</div>
+
+<div class="q" data-a="1">
+  <div class="src"><b>تمرین ۳</b></div>
+  <p>جواب نامعادله <span class="f">−1 ≤ 2x − 3 ≤ 5</span> کدومه؟</p>
+  <ol class="opts"><li data-n="۱"><span class="f">1 ≤ x ≤ 4</span></li><li data-n="۲"><span class="f">−2 ≤ x ≤ 1</span></li><li data-n="۳"><span class="f">1 ≤ x ≤ 8</span></li><li data-n="۴"><span class="f">−1 ≤ x ≤ 4</span></li></ol>
+  <details class="sol"><summary>حل</summary><div>به هر سه بخش ۳ اضافه کن: <span class="f">2 ≤ 2x ≤ 8</span>. بر ۲ تقسیم کن: <span class="f">1 ≤ x ≤ 4</span>. جواب <b>گزینه ۱</b>.</div></details>
+</div>
+
+<!-- ================= 5 ================= -->
+<h2 id="r5">۵. خط راست: شیب و عرض از مبدأ <span class="tag">رگرسیون، همبستگی</span></h2>
+<div class="box concept"><b>به زبان ساده:</b> معادله <span class="f">y = a + bx</span> یک خط راسته. <b>a</b> جاییه که خط محور y رو قطع می‌کنه (مقدار y وقتی <span class="f">x = 0</span>). <b>b</b> شیبه: اگه x یک واحد زیاد بشه، y به اندازه b عوض می‌شه. شیب مثبت یعنی خط بالا می‌ره و شیب منفی یعنی پایین میاد.<br>
+برای اینکه ببینی یک نقطه روی خط هست یا نه، x اون رو در معادله بذار و ببین y درست درمیاد یا نه. این همون چکیه که در رگرسیون با نقطه <span class="f">(x̄, ȳ)</span> انجام می‌دی.</div>
+<div class="box formula">
+  <span class="f">شیب بین دو نقطه: b = (y₂ − y₁) / (x₂ − x₁)</span>
+  <span class="f">a = y₁ − b·x₁</span>
+</div>
+<div class="box tip"><b>دام:</b> در «y بر حسب x» متغیر وابسته y است. اگه بپرسن «x بر حسب y»، جای دو متغیر عوض می‌شه و شیب هم فرق می‌کنه.<br>
+<b>کجای آمار:</b> <a href="jozve-amar.html#t9">رگرسیون خطی ساده</a>.</div>
+
+<div class="q" data-a="3">
+  <div class="src"><b>تمرین ۱</b></div>
+  <p>معادله خطی که از نقطه‌های <span class="f">(0, 5)</span> و <span class="f">(2, 1)</span> می‌گذره کدومه؟</p>
+  <ol class="opts"><li data-n="۱"><span class="f">y = 5 + 2x</span></li><li data-n="۲"><span class="f">y = 1 − 2x</span></li><li data-n="۳"><span class="f">y = 5 − 2x</span></li><li data-n="۴"><span class="f">y = 2x − 5</span></li></ol>
+  <details class="sol"><summary>حل</summary><div><span class="f">b = (1 − 5)/(2 − 0) = −2</span>. نقطه <span class="f">(0, 5)</span> یعنی <span class="f">a = 5</span>. پس <span class="f">y = 5 − 2x</span>. جواب <b>گزینه ۳</b>.</div></details>
+</div>
+
+<!-- ================= 6 ================= -->
+<h2 id="r6">۶. مجموعه‌ها <span class="tag">احتمال</span></h2>
+<div class="box concept"><b>به زبان ساده:</b> در احتمال، هر «پیشامد» یک مجموعه‌ست، مثلاً مجموعه مشتری‌های ناراضی. <b>اجتماع</b> <span class="f">A ∪ B</span> یعنی «A <u>یا</u> B (یا هر دو)». <b>اشتراک</b> <span class="f">A ∩ B</span> یعنی «A <u>و</u> B با هم». <b>متمم</b> <span class="f">A′</span> یعنی «A <u>نه</u>»، یعنی هر چیزی که در A نیست.<br>
+وقتی A و B رو جمع می‌زنی، اونایی که در هر دو هستن دو بار شمرده می‌شن. برای همین یک بار اشتراک رو کم می‌کنی. قانون دمورگان هم می‌گه «نه (A یا B)» همون «نه A و نه B» است. نمودار ون (دو دایره هم‌پوشان) بهترین ابزار برای دیدن این روابطه.</div>
+<div class="box formula">
+  <span class="f">n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</span>
+  <span class="f">(A ∪ B)′ = A′ ∩ B′ &nbsp;&nbsp;|&nbsp;&nbsp; (A ∩ B)′ = A′ ∪ B′</span>
+  <span class="f">n(A′) = n(کل) − n(A)</span>
+</div>
+<div class="box tip"><b>ترجمه کلمه به نماد:</b> «یا» ⟸ <span class="f">∪</span> · «و» ⟸ <span class="f">∩</span> · «نه»، «نباشد» ⟸ <span class="f">′</span> · «هیچ‌کدام» ⟸ <span class="f">A′ ∩ B′</span> · «حداقل یکی» ⟸ <span class="f">A ∪ B</span>.<br>
+<b>کجای آمار:</b> <a href="jozve-amar.html#t2">احتمال شرطی و بیز</a>.</div>
+
+<div class="q" data-a="3">
+  <div class="src"><b>تمرین ۱</b></div>
+  <p>اگه <span class="f">P(A) = 0.5</span>، <span class="f">P(B) = 0.4</span> و <span class="f">P(A ∩ B) = 0.2</span> باشه، <span class="f">P(A′ ∩ B′)</span> چقدره؟</p>
+  <ol class="opts"><li data-n="۱">۰٫۷</li><li data-n="۲">۰٫۱</li><li data-n="۳">۰٫۳</li><li data-n="۴">۰٫۲</li></ol>
+  <details class="sol"><summary>حل</summary><div><span class="f">P(A ∪ B) = 0.5 + 0.4 − 0.2 = 0.7</span>. طبق دمورگان <span class="f">P(A′ ∩ B′) = 1 − 0.7 = 0.3</span>. جواب <b>گزینه ۳</b>.</div></details>
+</div>
+
+<div class="q" data-a="1">
+  <div class="src"><b>تمرین ۲</b></div>
+  <p>در کلاسی ۳۰ نفره، ۱۸ نفر اکسل و ۱۲ نفر SPSS بلدن و ۵ نفر هر دو رو بلدن. چند نفر هیچ‌کدوم رو بلد نیستن؟</p>
+  <ol class="opts"><li data-n="۱">۵</li><li data-n="۲">صفر</li><li data-n="۳">۱۰</li><li data-n="۴">۲۵</li></ol>
+  <details class="sol"><summary>حل</summary><div>حداقل یکی: <span class="f">18 + 12 − 5 = 25</span>. هیچ‌کدوم: <span class="f">30 − 25 = 5</span>. جواب <b>گزینه ۱</b>.</div></details>
+</div>
+
+<!-- ================= 7 ================= -->
+<h2 id="r7">۷. شمارش: فاکتوریل، ترتیب و ترکیب <span class="tag">دوجمله‌ای، احتمال</span></h2>
+<div class="box concept"><b>به زبان ساده:</b> <b>فاکتوریل</b> <span class="f">n!</span> یعنی ضرب همه عددهای ۱ تا n، و نشون می‌ده n چیز رو به چند ترتیب می‌شه در یک صف چید: <span class="f">3! = 6</span> (ABC، ACB، BAC، BCA، CAB، CBA). قرارداد: <span class="f">0! = 1</span>.<br>
+سؤال اصلی شمارش اینه: <b>آیا ترتیب مهمه؟</b> انتخاب «رئیس و معاون» از ۵ نفر ترتیب‌داره (علی رئیس و رضا معاون با برعکسش فرق داره)، پس <b>ترتیب (جایگشت)</b> است. انتخاب «۲ عضو کمیته» ترتیب نداره، پس <b>ترکیب</b> است. ترکیب همیشه کمتر از ترتیبه، چون حالت‌هایی که فقط ترتیبشون فرق داره یکی حساب می‌شن.</div>
+<div class="box formula">
+  <span class="f">n! = n × (n−1) × … × 1</span>
+  <span class="f">ترتیب: P(n, k) = n! / (n−k)!</span>
+  <span class="f">ترکیب: C(n, k) = n! / (k!·(n−k)!) &nbsp;&nbsp;|&nbsp;&nbsp; C(n, k) = C(n, n−k)</span>
+  <span class="f">اصل ضرب: اگه کار اول m راه و کار دوم n راه داشته باشه، با هم m × n راه</span>
+</div>
+<div class="box tip"><b>محاسبه سریع ترکیب:</b> <span class="f">C(n, 2) = n(n−1)/2</span>. برای بقیه، صورت و مخرج رو ساده کن به جای اینکه فاکتوریل کامل حساب کنی: <span class="f">C(6,2) = (6×5)/(2×1) = 15</span>.<br>
+<b>با جایگذاری:</b> دو انتخاب از n چیز با جایگذاری <span class="f">n × n = n²</span> حالت مرتب داره (اصل ضرب).<br>
+<b>کجای آمار:</b> <a href="jozve-amar.html#t3">دوجمله‌ای و دوجمله‌ای منفی</a>، <a href="jozve-amar.html#t2">سؤال کارت‌ها</a>.</div>
+
+<div class="q" data-a="2">
+  <div class="src"><b>تمرین ۱</b></div>
+  <p>از بین ۵ مدیر، به چند طریق می‌شه یک کمیته ۲ نفره انتخاب کرد؟</p>
+  <ol class="opts"><li data-n="۱">۲۰</li><li data-n="۲">۱۰</li><li data-n="۳">۲۵</li><li data-n="۴">۱۲۰</li></ol>
+  <details class="sol"><summary>حل</summary><div>ترتیب مهم نیست: <span class="f">C(5,2) = 5×4/2 = 10</span>. جواب <b>گزینه ۲</b>.</div></details>
+</div>
+
+<div class="q" data-a="4">
+  <div class="src"><b>تمرین ۲</b></div>
+  <p>از بین همون ۵ مدیر، به چند طریق می‌شه یک رئیس و یک معاون انتخاب کرد؟</p>
+  <ol class="opts"><li data-n="۱">۱۰</li><li data-n="۲">۲۵</li><li data-n="۳">۶۰</li><li data-n="۴">۲۰</li></ol>
+  <details class="sol"><summary>حل</summary><div>ترتیب مهمه: <span class="f">P(5,2) = 5 × 4 = 20</span>. جواب <b>گزینه ۴</b>. دقیقاً دو برابر ترکیب، چون هر کمیته ۲ نفره به ۲ شکل رئیس و معاون می‌شه.</div></details>
+</div>
+
+<div class="q" data-a="1">
+  <div class="src"><b>تمرین ۳</b></div>
+  <p>مقدار <span class="f">C(4, 2)</span> چقدره؟ (همون ضریبی که در سؤال «سومین خریدار، پنجمین نفر» میاد)</p>
+  <ol class="opts"><li data-n="۱">۶</li><li data-n="۲">۸</li><li data-n="۳">۱۲</li><li data-n="۴">۲۴</li></ol>
+  <details class="sol"><summary>حل</summary><div><span class="f">4!/(2!·2!) = 24/4 = 6</span>. جواب <b>گزینه ۱</b>.</div></details>
+</div>
+
+<!-- ================= 8 ================= -->
+<h2 id="r8">۸. حد و بی‌نهایت <span class="tag">برآورد، توزیع نمونه‌گیری</span></h2>
+<div class="box concept"><b>به زبان ساده:</b> <span class="f">lim</span> (حد) می‌پرسه «وقتی یک عدد مدام بزرگ‌تر بشه، نتیجه به کجا نزدیک می‌شه؟». نماد <span class="f">n → ∞</span> یعنی «n هر چقدر بخوای بزرگ بشه». مثلاً <span class="f">1/n</span>: برای n = 10 می‌شه ۰٫۱، برای ۱۰۰۰ می‌شه ۰٫۰۰۱ و همین‌طور به صفر نزدیک‌تر می‌شه. پس <span class="f">lim 1/n = 0</span>.<br>
+در آمار حد فقط یک جا مهمه: <b>سازگاری</b>. سؤال اینه که اگه نمونه رو خیلی بزرگ کنیم، برآوردمون به جواب درست می‌چسبه یا نه. چون <span class="f">σ²/n</span> با بزرگ شدن n به صفر میل می‌کنه، <span class="f">x̄</span> برآوردگر سازگار μ است.</div>
+<div class="box formula">
+  <span class="f">n → ∞: &nbsp; c/n → 0 &nbsp;&nbsp;|&nbsp;&nbsp; c/√n → 0 &nbsp;&nbsp;|&nbsp;&nbsp; (n−1)/n → 1</span>
+</div>
+<div class="box tip"><b>کجای آمار:</b> <a href="jozve-amar.html#t6">ویژگی‌های برآوردگر</a> (سازگاری)، <a href="jozve-amar.html#t5">واریانس x̄</a>.</div>
+
+<div class="q" data-a="1">
+  <div class="src"><b>تمرین ۱</b></div>
+  <p>وقتی <span class="f">n → ∞</span>، مقدار <span class="f">σ²/n</span> به کجا میل می‌کنه؟</p>
+  <ol class="opts"><li data-n="۱">صفر</li><li data-n="۲"><span class="f">σ²</span></li><li data-n="۳">بی‌نهایت</li><li data-n="۴">۱</li></ol>
+  <details class="sol"><summary>حل</summary><div>σ² یک عدد ثابته و مخرج بی‌نهایت بزرگ می‌شه، پس کسر به صفر می‌رسه. جواب <b>گزینه ۱</b>.</div></details>
+</div>
+
+<!-- ================= 9 ================= -->
+<h2 id="r9">۹. نمادها و خواندن فرمول <span class="tag">همه مبحث‌ها</span></h2>
+<div class="box concept"><b>به زبان ساده:</b> نصف سختی فرمول‌های آمار فقط ناآشنا بودن نمادهاست. قانون کلی: <b>حروف یونانی</b> (μ، σ، ρ، θ) برای عددهای واقعی <u>جامعه</u> هستن که معمولاً نمی‌دونیمشون (به اینا «پارامتر» می‌گن). <b>حروف لاتین</b> (x̄، s، r، p̂) برای عددهایی هستن که از <u>نمونه</u> حساب می‌کنیم (به اینا «آماره» می‌گن). کلاه (^) روی هر حرف یعنی «برآورد اون».<br>
+وقتی فرمول جدید می‌بینی، اول هر نماد رو به فارسی بخون. مثلاً <span class="f">t = d̄ / (s<sub>d</sub>/√n)</span> یعنی «میانگین اختلاف‌ها، تقسیم بر انحراف‌معیار اختلاف‌ها تقسیم بر ریشه تعداد».</div>
+<table>
+<tr><th>نماد</th><th>خوانده می‌شه</th><th>معنی</th><th>معادل نمونه</th></tr>
+<tr><td class="f">μ</td><td>میو</td><td>میانگین جامعه</td><td class="f">x̄</td></tr>
+<tr><td class="f">σ، σ²</td><td>سیگما</td><td>انحراف‌معیار و واریانس جامعه</td><td class="f">s، s²</td></tr>
+<tr><td class="f">p</td><td>پی</td><td>نسبت جامعه</td><td class="f">p̂</td></tr>
+<tr><td class="f">ρ</td><td>رو</td><td>ضریب همبستگی جامعه</td><td class="f">r</td></tr>
+<tr><td class="f">θ</td><td>تتا</td><td>هر پارامتر کلی</td><td class="f">θ̂</td></tr>
+<tr><td class="f">λ</td><td>لاندا</td><td>میانگین پواسون</td><td>—</td></tr>
+<tr><td class="f">α</td><td>آلفا</td><td>سطح خطا (معنی‌داری)</td><td>—</td></tr>
+<tr><td class="f">N، n</td><td>—</td><td>حجم جامعه، حجم نمونه</td><td>—</td></tr>
+<tr><td class="f">E(X)</td><td>امید ریاضی</td><td>میانگین متغیر تصادفی</td><td>—</td></tr>
+<tr><td class="f">P(A|B)</td><td>پی A به شرط B</td><td>احتمال شرطی</td><td>—</td></tr>
+<tr><td class="f">H₀، H₁</td><td>اچ صفر، اچ یک</td><td>فرض صفر و فرض مقابل</td><td>—</td></tr>
+</table>
+
+<div class="q" data-a="2">
+  <div class="src"><b>تمرین ۱</b></div>
+  <p>کدوم گزینه یک <u>آماره</u> (عددی که از نمونه حساب می‌شه) است؟</p>
+  <ol class="opts"><li data-n="۱"><span class="f">μ</span></li><li data-n="۲"><span class="f">x̄</span></li><li data-n="۳"><span class="f">σ²</span></li><li data-n="۴"><span class="f">ρ</span></li></ol>
+  <details class="sol"><summary>حل</summary><div>حروف یونانی پارامتر جامعه هستن. <span class="f">x̄</span> میانگین نمونه‌ست. جواب <b>گزینه ۲</b>.</div></details>
+</div>
+
+<!-- ================= summary ================= -->
+<h2 id="sum">برگه خلاصه</h2>
+<div style="overflow-x:auto"><table style="width:100%">
+<tr><th>مبحث</th><th>قاعده</th><th style="min-width:13em">یادت باشه</th></tr>
+<tr><td>درصدِ درصد</td><td class="f">a% از b% = a × b</td><td>درصد رو اول به اعشار ببر</td></tr>
+<tr><td>تقسیم اعشار</td><td class="f">0.3/0.06 = 30/6</td><td>صورت و مخرج رو در ۱۰ یا ۱۰۰ ضرب کن</td></tr>
+<tr><td>توان</td><td class="f">aᵐ·aⁿ = aᵐ⁺ⁿ ; a⁰ = 1 ; a⁻ⁿ = 1/aⁿ</td><td>ضرب = جمع توان‌ها</td></tr>
+<tr><td>ریشه</td><td class="f">√(a+b) ≠ √a + √b</td><td>√0.36 = 0.6 ، √0.64 = 0.8</td></tr>
+<tr><td>سیگما</td><td class="f">Σ(x+c) = Σx + nc ; Σx = n·x̄</td><td>Σx² با (Σx)² فرق داره</td></tr>
+<tr><td>مجموع مربعات</td><td class="f">Σ(x−x̄)² = Σx² − n·x̄²</td><td>پایه واریانس، Sxx و Syy</td></tr>
+<tr><td>نامعادله</td><td class="f">×(−1) ⟹ جهت برعکس</td><td>نامعادله دوطرفه: با هر سه بخش</td></tr>
+<tr><td>خط</td><td class="f">b = Δy/Δx ; a = y − bx</td><td>نقطه رو جایگذاری کن تا چک کنی</td></tr>
+<tr><td>مجموعه</td><td class="f">P(A∪B) = P(A)+P(B)−P(A∩B)</td><td>«هیچ‌کدام» = ۱ منهای «حداقل یکی»</td></tr>
+<tr><td>شمارش</td><td class="f">C(n,k) = n!/(k!(n−k)!) ; C(n,2) = n(n−1)/2</td><td>ترتیب مهمه؟ جایگشت. نه؟ ترکیب</td></tr>
+<tr><td>حد</td><td class="f">n→∞ : c/n → 0</td><td>پایه سازگاری برآوردگر</td></tr>
+<tr><td>نمادها</td><td class="f">μ, σ, ρ ↔ x̄, s, r</td><td>یونانی = جامعه · لاتین = نمونه</td></tr>
+</table></div>
+
+</div>
+
+<div id="score">امتیاز: <span id="sc">0 / 0</span><button id="reset">از نو</button></div>
+
+<script>
+  const qs = document.querySelectorAll('.q');
+  const sc = document.getElementById('sc');
+  let right = 0, tried = 0;
+  const show = () => sc.textContent = right + ' / ' + tried + ' (از ' + qs.length + ')';
+  qs.forEach(q => {
+    const lis = q.querySelectorAll('.opts li');
+    lis.forEach((li, i) => li.addEventListener('click', () => {
+      if (q.classList.contains('done')) return;
+      q.classList.add('done');
+      const a = +q.dataset.a - 1;
+      tried++;
+      if (i === a) right++; else li.classList.add('bad');
+      lis[a].classList.add('ok');
+      q.querySelector('details').open = true;
+      show();
+    }));
+  });
+  document.getElementById('reset').onclick = () => {
+    right = tried = 0;
+    qs.forEach(q => { q.classList.remove('done'); q.querySelectorAll('li').forEach(l => l.classList.remove('ok','bad')); q.querySelector('details').open = false; });
+    show();
+  };
+  show();
+</script>
+</body>
+</html>

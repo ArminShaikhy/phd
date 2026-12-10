@@ -1,7 +1,7 @@
 // ponytail: stale-while-revalidate for everything; bump V only to purge old files.
 const V = 'phd-v2';
 const FILES = [
-  './', 'index.html', 'jozve-amar.html', 'jozve-eslami.html', 'jozve-mabani.html',
+  './', 'index.html', 'jozve-amar.html', 'jozve-riazi.html', 'jozve-eslami.html', 'jozve-mabani.html',
   'jozve-mis-km.html', 'jozve-zaban.html', 'loghat-zaban.html',
   'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-512.png', 'DanaVF.woff',
   ...['1403', '1404', '1405'].flatMap(y => ['q', 'a', 'zq', 'za'].map(n => `${y}/${n}.pdf`)),
