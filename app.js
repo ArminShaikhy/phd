@@ -17,7 +17,7 @@ if ('serviceWorker' in navigator) {
 
 (() => {
   const KEY = 'phd-user';
-  const USERS = ['mj', 'armin']; // ponytail: public allowlist, visible in source; not security.
+  const USERS = ['mj', 'armin', 'ahmadreza']; // ponytail: public allowlist, visible in source; not security.
   const css = `
 #phd-login{position:fixed;inset:0;z-index:9999;background:rgba(251,250,247,.97);display:flex;align-items:center;justify-content:center;font-family:inherit}
 #phd-login form{background:#fff;border:1px solid #e4e2dc;border-radius:14px;padding:24px;width:min(340px,90vw);display:grid;gap:12px;text-align:center}
