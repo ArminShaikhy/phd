@@ -3,6 +3,7 @@ const V = 'phd-v2';
 const FILES = [
   './', 'index.html', 'jozve-amar.html', 'jozve-riazi.html', 'jozve-eslami.html', 'jozve-mabani.html',
   'jozve-mis-km.html', 'jozve-zaban.html', 'loghat-zaban.html',
+  'index.v2.html', 'jozve-amar.v2.html', 'jozve-mabani.v2.html', 'jozve-eslami.v2.html', 'jozve-mis-km.v2.html',
   'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-512.png', 'DanaVF.woff',
   ...['1403', '1404', '1405'].flatMap(y => ['q', 'a', 'zq', 'za'].map(n => `${y}/${n}.pdf`)),
 ];

@@ -1,5 +1,18 @@
 // PWA registration + username-only "login".
 // ponytail: client-side name in localStorage, personalization only, not security.
+
+// Beta pages (*.v2.html) only for armin; everyone else gets the original page.
+// ponytail: v2 URLs are still openable by anyone who types them; this is routing, not access control.
+(() => {
+  const V2 = ['index', 'jozve-amar', 'jozve-mabani', 'jozve-eslami', 'jozve-mis-km'];
+  let u = ''; try { u = (localStorage.getItem('phd-user') || '').toLowerCase(); } catch (e) {}
+  const m = location.pathname.match(/([^/]*?)(\.v2)?\.html$/) || (location.pathname.endsWith('/') && ['', 'index', undefined]);
+  if (!m || !V2.includes(m[1])) return;
+  const want = u === 'armin';
+  if (want === !!m[2]) return;
+  const dir = location.pathname.replace(/[^/]*$/, '');
+  location.replace(dir + m[1] + (want ? '.v2' : '') + '.html' + location.search + location.hash);
+})();
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
   // New deploy → new sw.js → takes over; offer a reload so the fresh files show now.
